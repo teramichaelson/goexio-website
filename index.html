@@ -917,6 +917,10 @@ body.authed .hdr .hlogin, body.authed .hdr-bk .bk-cta .o{ display:none; }
 .lst .wsa-s span{ display:block; font-family:'Raleway',sans-serif; font-size:10.5px; letter-spacing:1.4px; text-transform:uppercase; font-weight:600; color:var(--slate); margin-top:8px; }
 @media (max-width:760px){ .lst .wsa-tabs{ justify-content:flex-start; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; } .lst .wsa-tabs button{ flex:none; padding:12px 12px; } .lst .wsa-p{ grid-template-columns:1fr; gap:24px; } .lst .wsa-s{ grid-template-columns:1fr 1fr; padding-left:0; border-left:0; border-top:1px solid var(--divider); padding-top:20px; } }
 @media (prefers-reduced-motion:reduce){ .lst .wsa-p{ animation:none; } }
+/* tx21: quieter NDA signing step */
+#dlgNda .nda-chip, #dlgNda #ndaWelcome{ display:none; }
+#dlgNda #ndaSub:empty{ display:none; }
+#dlgNda .nda-fill{ justify-content:flex-end; margin-bottom:-4px; }
 
 /* preview switcher */
 .pswitch{ position:fixed; left:50%; transform:translateX(-50%); bottom:calc(18px + env(safe-area-inset-bottom,0px)); z-index:70; background:#12233c; color:#fff; border-radius:40px; padding:6px; display:none; align-items:center; gap:4px; box-shadow:0 14px 40px rgba(0,0,0,.3); }
@@ -3713,7 +3717,7 @@ function ndaStep(n){
  var kick=$('#ndaKick'), T=$('#ndaTitle'), S=$('#ndaSub');
  if(n===0){ kick.textContent='Step 1 of 3'; T.textContent='Set up Acquire, your free buyer dashboard'; S.textContent='Takes about a minute. Your details fill in this NDA for you, and every NDA after it.'; }
  if(n===1){ kick.textContent= ndaEditing?'Your buyer profile':'Step 2 of 3'; T.textContent= ndaEditing?'Update your details':'Tell us about your firm'; S.textContent= ndaEditing?'Changes save to Acquire and update this NDA.':'The NDA is signed in your entity\'s name, so we need its legal details.'; }
- if(n===2){ kick.textContent= prof&&prof.returning?'Welcome back':'Step 3 of 3'; T.textContent='Review and sign the NDA'; S.textContent='For '+(current?current.title:'this listing')+'. Highlighted details came from your buyer dashboard.'; }
+ if(n===2){ kick.textContent= prof&&prof.returning?'Welcome back':'Step 3 of 3'; T.textContent='Review and sign the NDA'; S.textContent=''; }
  if(n===3){ kick.textContent=''; T.textContent=''; S.textContent=''; }
  if(prof&&prof.returning&&n===2){ bars.forEach(function(b){ b.className='on'; }); }
  var f=$('#'+ids[n]+' input:not([type=checkbox])'); if(f&&n!==2)setTimeout(function(){ try{ f.focus(); }catch(e){} },30);
