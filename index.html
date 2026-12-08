@@ -816,6 +816,13 @@ body.authed .hdr .hlogin, body.authed .hdr-bk .bk-cta .o{ display:none; }
 .lst.bandlight .factband .fl{ color:#2E3032; }
 @media (max-width:860px){ .lst .factband .fgrid{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:36px 20px; padding:56px 0; } .lst .factband .fl{ font-size:18px; } .lst .factband .fv{ font-size:15px; } }
 
+/* tx13: locked table-of-contents items show one clean lock instead of their icon */
+.lst .toc-item.locked .toc-ico{ color:#A9B2BE; background:var(--bg-alt); border-color:var(--divider); }
+.lst .toc-item.locked .toc-ico svg{ width:18px; height:18px; }
+.lst .toc-item.locked .t{ color:var(--slate); }
+.lst .toc-item.locked:hover .toc-ico{ border-color:#C9CFD8; }
+.sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
 /* preview switcher */
 .pswitch{ position:fixed; left:50%; transform:translateX(-50%); bottom:calc(18px + env(safe-area-inset-bottom,0px)); z-index:70; background:#12233c; color:#fff; border-radius:40px; padding:6px; display:none; align-items:center; gap:4px; box-shadow:0 14px 40px rgba(0,0,0,.3); }
 .pswitch.show{ display:flex; }
@@ -3383,7 +3390,7 @@ function buildListing(l){
  // table of contents
  var tn=toc.length, tcols=Math.ceil(tn/Math.ceil(tn/7));
  h+='<div class="wrap toc"><h2 class="stitle">Table of Contents</h2><div class="toc-grid tocb" style="--cols:'+tcols+'">'+toc.map(function(t){
-   var locked=gated(t[3]); return '<a class="toc-item" href="#lst-'+t[0]+'" data-jump="lst-'+t[0]+'"><span class="toc-ico">'+ico(t[1])+(locked?'<span class="lk" role="button" tabindex="0" data-act="'+((t[3]==='nda'||level==='public')?'nda':'exclusive')+'" title="'+((t[3]==='nda'||level==='public')?'Sign the NDA to unlock':'Request exclusive access to unlock')+'" aria-label="Locked. '+((t[3]==='nda'||level==='public')?'Sign the NDA to unlock':'Request exclusive access to unlock')+'">'+ico('lock')+'</span>':'')+'</span><span class="t">'+t[2]+'</span></a>';
+   var locked=gated(t[3]); return '<a class="toc-item'+(locked?' locked':'')+'" href="#lst-'+t[0]+'" data-jump="lst-'+t[0]+'"'+(locked?' title="'+(t[3]==='nda'||level==='public'?'Unlocks after you sign the NDA':'Unlocks with exclusive access')+'"':'')+'><span class="toc-ico">'+ico(locked?'lock':t[1])+'</span><span class="t">'+t[2]+(locked?'<span class="sr-only"> (locked)</span>':'')+'</span></a>';
   }).join('')+'</div></div>';
  // overview + where the work comes from
  h+='<div class="sec" id="lst-overview" style="padding-top:12px;"><div class="wrap narrow center"><span class="eyebrow">Company overview</span><h2 class="stitle">'+esc(l.headline||l.title)+'</h2><div class="grule"></div></div><div class="wrap narrow" style="margin-top:30px;">'+l.overview.map(function(p){return '<p class="lead just">'+esc(p)+'</p>';}).join('')+
