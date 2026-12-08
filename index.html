@@ -36,7 +36,7 @@ select::-ms-expand{display:none}
 <link rel="canonical" href="https://goexio.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500&family=Montserrat:wght@400;500&family=Raleway:wght@200;300;400;500;600;700&family=Open+Sans:wght@400;500;600;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;300;400;500;600;700&family=Open+Sans:wght@400;500;600;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"Organization","@id":"https://goexio.com/#org","name":"Exio","legalName":"Exit Strategy Ltd","url":"https://goexio.com/","email":"info@goexio.com","telephone":"+1-303-569-8050","slogan":"The market maker for entrepreneurs","description":"Exit advisory firm and marketplace for lower-middle-market private companies."},
@@ -822,6 +822,11 @@ body.authed .hdr .hlogin, body.authed .hdr-bk .bk-cta .o{ display:none; }
 .lst .toc-item.locked .t{ color:var(--slate); }
 .lst .toc-item.locked:hover .toc-ico{ border-color:#C9CFD8; }
 .sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+/* tx14: fact sheet type matches the listing: Raleway spaced-caps labels, Raleway values */
+.lst .factband .fl{ font-family:'Raleway',sans-serif; font-weight:600; font-size:11px; letter-spacing:1.8px; line-height:1.4; margin:0 0 10px; opacity:.85; }
+.lst .factband .fv{ font-family:'Raleway',sans-serif; font-weight:400; font-size:18px; line-height:1.45; letter-spacing:0; }
+@media (max-width:860px){ .lst .factband .fl{ font-size:10.5px; } .lst .factband .fv{ font-size:16px; } }
 
 /* preview switcher */
 .pswitch{ position:fixed; left:50%; transform:translateX(-50%); bottom:calc(18px + env(safe-area-inset-bottom,0px)); z-index:70; background:#12233c; color:#fff; border-radius:40px; padding:6px; display:none; align-items:center; gap:4px; box-shadow:0 14px 40px rgba(0,0,0,.3); }
@@ -3477,7 +3482,7 @@ function buildListing(l){
   :[['ioi','send','Submit an IOI','Start from a template or the seller\'s pre-approved IOI.',1],['call','cal','Schedule a call with the M&amp;A advisor','Book time on the advisor\'s calendar.',0],['inquire','mail','Inquire about purchase','Your message goes to the listing advisor through Exio.',0]];
  h+='<div class="sec tight" id="lst-contact"><div class="wrap"><div class="shead" style="margin-bottom:28px;"><span class="eyebrow">Next steps</span><h2 class="stitle">Interested in this business?</h2><div class="grule"></div></div><div class="actionbar n'+acts.length+'">'+
   acts.map(function(a){ return '<button class="abtn'+(a[4]?' hl':'')+'" data-act="'+a[0]+'">'+ico(a[1])+'<span class="at">'+a[2]+'</span><span class="ad">'+a[3]+'</span></button>'; }).join('')+'</div>'+
-  '<p class="ldisc">For discussion only. This summary is not an offer to sell or a solicitation of an offer to buy. Amounts are rounded. Financial information is provided by company management, is unaudited, and will be confirmed in due diligence. Please do not contact the company, its owner, employees, customers, or suppliers. All inquiries go through Exio.<br><span>'+esc(l.title)+' &nbsp;·&nbsp; Confidential &nbsp;·&nbsp; '+esc(l.asOf||'December 2026')+'</span></p></div></div>';
+  '</div></div>';
  return h;
 }
 
