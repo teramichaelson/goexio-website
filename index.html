@@ -544,222 +544,167 @@ a.tcard:hover{ border-color:var(--navy); }
 .abtn .ad{ font-size:13px; color:var(--lead); line-height:1.5; }
 .abtn svg{ width:20px; height:20px; color:var(--gold); }
 
-/* ---------- tx8 (Dec 7, Tera): expanded, interactive listing teaser; brokerage-brandable through CSS variables ---------- */
-.lst{ --bk2:#5C95E8; }
-.lst [id^="lst-"]{ scroll-margin-top:64px; }
-.lst .toc-grid{ grid-template-columns:repeat(6,1fr); max-width:1040px; }
-.lst .shead .sub{ max-width:680px; margin-left:auto; margin-right:auto; }
-.lst .sec.tight2{ padding:0 0 64px; }
-/* hero badge + stat strip */
-.lst .lbadge{ display:inline-flex; align-items:center; gap:8px; margin-bottom:14px; border:1px solid rgba(255,255,255,.35); border-radius:6px; padding:5px 11px; font-family:'Raleway',sans-serif; font-size:10.5px; letter-spacing:1.6px; text-transform:uppercase; font-weight:600; color:#fff; }
-.lst .lbadge svg{ width:12px; height:12px; }
-.lst .l-hero .crumbs{ margin-bottom:44px; }
-.lst .l-hero .wrap{ padding-bottom:0; }
-.lst .hstats{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); margin-top:46px; border-top:1px solid rgba(255,255,255,.18); }
-.lst .hstats > div{ padding:22px 18px 26px; border-left:1px solid rgba(255,255,255,.14); }
-.lst .hstats > div:first-child{ border-left:0; padding-left:0; }
-.lst .hstats b{ display:block; font-family:'Raleway',sans-serif; font-weight:600; font-size:clamp(22px,2.4vw,30px); color:#fff; line-height:1.1; letter-spacing:-.5px; }
-.lst .hstats span{ display:block; font-size:13px; color:#fff; margin-top:6px; font-weight:600; }
-.lst .hstats small{ display:block; font-size:11.5px; color:rgba(255,255,255,.62); margin-top:2px; line-height:1.4; }
-/* sticky section nav */
-.lst .lnav{ position:sticky; top:var(--hdr); z-index:40; background:var(--navy-ink); box-shadow:0 6px 20px rgba(0,0,0,.12); }
-.lst .lnav .wrap{ display:flex; align-items:center; gap:14px; min-height:54px; }
-.lst .lnav-l{ display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; flex:1; min-width:0; }
-.lst .lnav-l::-webkit-scrollbar{ display:none; }
-.lst .lnav-l a{ flex:none; display:inline-flex; align-items:center; gap:5px; font-size:13px; color:rgba(255,255,255,.72); text-decoration:none; padding:8px 11px; border-radius:7px; white-space:nowrap; transition:background .2s,color .2s; }
-.lst .lnav-l a:hover{ color:#fff; background:rgba(255,255,255,.07); }
-.lst .lnav-l a.on{ color:#fff; background:rgba(255,255,255,.14); }
-.lst .lnav .lnk svg{ width:10px; height:10px; opacity:.7; }
-.lst .lnav .btn-sm{ flex:none; min-height:36px; padding:0 16px; font-size:13px; }
-.lst .lnav-p{ flex:none; font-size:12.5px; color:#f0c88a; font-weight:600; }
-/* overview: end-market cards */
-.lst .segh{ text-align:center; font-family:'Raleway',sans-serif; font-size:11px; letter-spacing:2.2px; text-transform:uppercase; color:var(--gold-text); font-weight:600; margin:56px 0 18px; }
-.lst .segs{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; max-width:1100px; margin:0 auto; }
-.lst .segc{ background:var(--surface); border:1px solid var(--divider); border-top:3px solid var(--navy); border-radius:4px 4px 14px 14px; padding:22px 20px; }
-.lst .segc h3{ font-size:15.5px; font-weight:600; color:var(--ink); }
-.lst .segn{ margin:12px 0 10px; }
-.lst .segn b{ display:block; font-family:'Raleway',sans-serif; font-weight:600; font-size:32px; color:var(--accent); line-height:1; }
-.lst .segn span{ display:block; font-size:11.5px; color:var(--slate); margin-top:4px; }
-.lst .segbar{ height:6px; border-radius:4px; background:var(--bg-alt); overflow:hidden; margin-bottom:14px; }
-.lst .segbar i{ display:block; height:100%; width:0; background:var(--navy); border-radius:4px; transition:width 1.3s cubic-bezier(.22,.61,.36,1); }
-.lst .segc ul{ list-style:none; margin:0; padding:0; display:grid; gap:9px; }
-.lst .segc li{ position:relative; padding-left:16px; font-size:13.5px; line-height:1.55; color:var(--body); }
-.lst .segc li::before{ content:""; position:absolute; left:0; top:10px; width:8px; height:1.5px; background:var(--bk2); }
-.lst .segc.alt{ background:var(--navy-ink); border-color:var(--navy-ink); border-top-color:var(--gold); }
-.lst .segc.alt h3,.lst .segc.alt li{ color:#fff; }
-.lst .segc.alt .segn b{ color:#fff; font-weight:300; font-size:28px; }
-.lst .segc.alt .segn span{ color:rgba(255,255,255,.6); }
-.lst .segc.alt li{ color:rgba(255,255,255,.82); }
-.lst .segc.alt li::before{ background:var(--gold); }
-/* deal box */
-.lst .dealbox{ max-width:900px; margin:0 auto; display:grid; grid-template-columns:1.25fr 1fr; gap:20px; }
-.lst .dkv{ border:1px solid var(--divider); border-radius:18px; background:var(--surface); padding:6px 24px; }
-.lst .dkv div{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:12px 0; border-bottom:1px solid var(--divider); }
-.lst .dkv div:last-child{ border-bottom:0; }
-.lst .dkv span{ font-family:'Raleway',sans-serif; font-size:10.5px; letter-spacing:1.3px; text-transform:uppercase; font-weight:600; color:var(--slate); }
-.lst .dkv b{ font-size:14px; font-weight:600; color:var(--ink); text-align:right; }
-.lst .dnote{ border-radius:18px; background:var(--gold-soft); padding:24px 26px; display:flex; flex-direction:column; gap:10px; }
-.lst .dnote svg{ width:22px; height:22px; color:var(--gold-text); }
-.lst .dnote h3{ font-size:17px; font-weight:500; color:var(--ink); }
-.lst .dnote p{ font-size:13.5px; line-height:1.7; color:var(--body); margin:0; }
-/* services: selectable cards + detail panel */
-.lst .svx{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; max-width:1100px; margin:0 auto; }
-.lst .svc2{ text-align:left; background:var(--surface); border:1px solid var(--divider); border-radius:14px; padding:22px 22px 18px; cursor:pointer; display:flex; flex-direction:column; gap:8px; color:var(--ink); font:inherit; transition:border-color .2s,box-shadow .2s,transform .2s; }
-.lst .svc2:hover{ border-color:var(--accent); transform:translateY(-2px); box-shadow:0 10px 26px rgba(18,35,60,.08); }
-.lst .svc2.on{ background:var(--navy-ink); border-color:var(--navy-ink); color:#fff; }
-.lst .svc2 .sn{ align-self:flex-start; font-family:'Raleway',sans-serif; font-size:11.5px; font-weight:700; color:var(--accent); background:rgba(92,149,232,.12); border-radius:5px; padding:3px 7px; }
-.lst .svc2.on .sn{ color:var(--gold); background:rgba(255,255,255,.1); }
-.lst .svc2 b{ font-family:'Raleway',sans-serif; font-weight:600; font-size:16.5px; }
-.lst .svc2 small{ font-size:13.5px; line-height:1.55; color:var(--lead); }
-.lst .svc2.on small{ color:rgba(255,255,255,.75); }
-.lst .svc2 .od{ margin-top:auto; padding-top:6px; font-size:12.5px; font-weight:600; color:var(--accent); }
-.lst .svc2.on .od{ color:var(--gold); }
-.lst .svcd{ max-width:1100px; margin:14px auto 0; background:var(--surface); border:1px solid var(--divider); border-radius:14px; padding:26px 28px; }
-.lst .svcd.in{ animation:svIn .45s cubic-bezier(.22,.61,.36,1); }
-@keyframes svIn{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:none; } }
-.lst .svcd-t{ display:flex; align-items:baseline; gap:12px; margin-bottom:12px; }
-.lst .svcd-t .sn{ font-family:'Raleway',sans-serif; font-weight:200; font-size:30px; color:var(--accent); line-height:1; }
-.lst .svcd-t h3{ font-size:19px; font-weight:500; color:var(--ink); }
-.lst .svcd-b{ display:grid; grid-template-columns:1.6fr 1fr; gap:30px; align-items:start; }
-.lst .svcd-b p{ font-size:14.5px; line-height:1.75; color:var(--lead); margin:0 0 10px; }
-.lst .svcd-s{ display:grid; gap:10px; }
-.lst .svcd-s div{ border-left:3px solid var(--gold); background:var(--bg-alt); border-radius:0 10px 10px 0; padding:10px 14px; }
-.lst .svcd-s b{ display:block; font-family:'Raleway',sans-serif; font-size:20px; font-weight:600; color:var(--accent); line-height:1.15; }
-.lst .svcd-s span{ font-size:12px; color:var(--slate); }
+/* ---------- tx9 (Dec 8, Tera): expanded listing teaser in Exio's listing style.
+   One type system: section titles = .stitle (Raleway 300), sub-heads = .h4x (Raleway 500 17px),
+   figures = Raleway 200 in the accent color, labels = Raleway 600 10px caps, body = Open Sans 14-15px.
+   One accent color per listing (Exio blue, or the brokerage's color), gold only for small rules. ---------- */
+.lst{ --bk2:#5C95E8; --band2:#3a63a0; }
+.lst .h4x{ font-family:'Raleway',sans-serif; font-weight:500; font-size:17px; line-height:1.35; color:var(--ink); letter-spacing:0; }
+.lst .h4x.center{ text-align:center; }
+.lst .small{ font-size:14px; line-height:1.75; color:var(--lead); margin:0; }
+.lst .small + .small{ margin-top:10px; }
+.lst .lbl2{ font-family:'Raleway',sans-serif; font-size:10px; letter-spacing:1.4px; text-transform:uppercase; font-weight:600; color:var(--slate); margin:0; }
+.lst .sec.tight2{ padding:56px 0 24px; }
+/* table of contents: quiet gray locks */
+.lst .toc-ico .lk{ background:#C9CFD8; color:#fff; }
+.lst .toc-grid{ max-width:1000px; }
+/* hero: no breadcrumb; brokerage listings take a warm brand tint and a white primary button */
+.lst .l-hero .eyebrow{ margin-top:6px; }
+.lst .l-hero.bkh .eyebrow{ color:#fff; }
+.lst .l-hero.bkh .btn-gold{ background:#fff; color:var(--gold-text); }
+.lst .l-hero.bkh .btn-gold:hover{ background:#fff7e6; }
+/* where the work comes from */
+.lst .segs{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); max-width:1040px; margin:34px auto 0; }
+.lst .segc{ padding:6px 26px 4px; border-left:1px solid var(--divider); }
+.lst .segc:first-child{ border-left:0; }
+.lst .segn{ font-family:'Raleway',sans-serif; font-weight:200; font-size:40px; letter-spacing:-1.5px; color:var(--accent); line-height:1; }
+.lst .segn.w{ font-size:28px; letter-spacing:-.5px; line-height:1.43; }
+.lst .segc .lbl2{ margin-top:8px; }
+.lst .segc h4{ font-family:'Raleway',sans-serif; font-weight:500; font-size:15.5px; color:var(--ink); margin:20px 0 10px; padding-top:16px; border-top:2px solid var(--gold); display:inline-block; }
+.lst .segc ul{ list-style:none; margin:0; padding:0; }
+.lst .segc li{ font-size:13.5px; line-height:1.6; color:var(--lead); padding:6px 0; }
+/* deal at a glance */
+.lst .kvt{ max-width:640px; margin:0 auto; }
+.lst .kvt div{ display:flex; justify-content:space-between; gap:20px; align-items:baseline; padding:13px 0 13px 18px; border-bottom:1px solid var(--divider); position:relative; }
+.lst .kvt div::before{ content:""; position:absolute; left:0; top:50%; width:3px; height:14px; margin-top:-7px; background:var(--gold); border-radius:2px; }
+.lst .kvt span{ font-family:'Raleway',sans-serif; font-size:10px; letter-spacing:1.4px; text-transform:uppercase; font-weight:600; color:var(--slate); }
+.lst .kvt b{ font-size:14px; font-weight:400; color:var(--ink); text-align:right; }
+.lst .cnote{ max-width:640px; margin:22px auto 0; text-align:center; font-size:13px; font-style:italic; color:var(--slate); line-height:1.7; }
+/* products and services */
+.lst .svx{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:44px; max-width:1040px; margin:0 auto; }
+.lst .svc3 .sn{ display:block; font-family:'Raleway',sans-serif; font-weight:200; font-size:34px; color:var(--bk2); line-height:1; margin-bottom:14px; }
+.lst .svc3 .h4x{ margin-bottom:8px; }
+.lst .rm{ margin-top:12px; }
+.lst .rm summary{ list-style:none; cursor:pointer; display:inline-block; font-size:13px; font-weight:600; color:var(--accent); border-bottom:1px solid currentColor; padding-bottom:1px; }
+.lst .rm summary::-webkit-details-marker{ display:none; }
+.lst .rm[open] summary{ margin-bottom:12px; }
+.lst .rm[open] > *:not(summary){ animation:txIn .35s ease; }
+@keyframes txIn{ from{ opacity:0; transform:translateY(4px); } to{ opacity:1; transform:none; } }
+.lst .mst{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:16px; padding-top:14px; border-top:1px solid var(--divider); }
+.lst .mst.four{ grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:0; padding-top:0; border-top:0; gap:20px 18px; }
+.lst .mst b{ display:block; font-family:'Raleway',sans-serif; font-weight:300; font-size:22px; letter-spacing:-.4px; color:var(--accent); line-height:1.1; }
+.lst .mst span{ display:block; font-size:11.5px; color:var(--slate); margin-top:4px; line-height:1.35; }
 /* donuts */
-.lst .dgrid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; max-width:1100px; margin:16px auto 0; }
-.lst .dcard{ background:var(--surface); border:1px solid var(--divider); border-radius:14px; padding:22px 24px; }
-.lst .dcard h4{ font-family:'Raleway',sans-serif; font-weight:600; font-size:16px; color:var(--ink); margin:0; }
-.lst .dcard > p{ font-size:13px; color:var(--lead); margin:2px 0 14px; }
-.lst .drow{ display:flex; align-items:center; gap:22px; }
-.lst .dwrap{ position:relative; width:132px; height:132px; flex:none; }
+.lst .dgrid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:44px; max-width:860px; margin:80px auto 0; padding-top:56px; border-top:1px solid var(--divider); }
+.lst .dcard{ text-align:center; }
+.lst .dcard .small{ margin-top:4px; }
+.lst .dwrap{ position:relative; width:168px; height:168px; margin:22px auto 18px; }
 .lst .dn{ width:100%; height:100%; display:block; }
-.lst .dn-bg{ fill:none; stroke:var(--bg-alt); stroke-width:16; }
-.lst .dn-s{ fill:none; stroke-width:16; transition:stroke-dasharray 1.2s cubic-bezier(.22,.61,.36,1),opacity .2s,stroke-width .2s; cursor:pointer; }
-.lst .dn-s.dim{ opacity:.25; }
-.lst .dn-c{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; pointer-events:none; padding:0 30px; }
-.lst .dn-c b{ font-family:'Raleway',sans-serif; font-weight:600; font-size:22px; color:var(--ink); line-height:1; }
-.lst .dn-c span{ font-size:9.5px; color:var(--slate); line-height:1.25; margin-top:3px; }
-.lst .dleg{ list-style:none; margin:0; padding:0; flex:1; display:grid; gap:4px; }
-.lst .dleg li{ display:flex; align-items:center; gap:10px; font-size:13.5px; color:var(--body); padding:7px 8px; border-radius:8px; cursor:default; transition:opacity .2s,background .2s; }
+.lst .dn-bg{ fill:none; stroke:var(--bg-alt); stroke-width:10; }
+.lst .dn-s{ fill:none; stroke-width:10; transition:stroke-dasharray 1.3s cubic-bezier(.22,.61,.36,1),opacity .25s; cursor:pointer; }
+.lst .dn-s.dim{ opacity:.2; }
+.lst .dn-c{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0 34px; pointer-events:none; }
+.lst .dn-c b{ font-family:'Raleway',sans-serif; font-weight:200; font-size:32px; letter-spacing:-1px; color:var(--accent); line-height:1; }
+.lst .dn-c span{ font-size:10.5px; color:var(--slate); line-height:1.3; margin-top:4px; }
+.lst .dleg{ list-style:none; margin:0 auto; padding:0; display:inline-grid; gap:2px; text-align:left; min-width:260px; }
+.lst .dleg li{ display:flex; align-items:center; gap:10px; font-size:13.5px; color:var(--lead); padding:6px 8px; border-radius:6px; transition:opacity .25s,background .25s; }
 .lst .dleg li:hover,.lst .dleg li:focus{ background:var(--bg-alt); outline:none; }
 .lst .dleg li.dim{ opacity:.45; }
-.lst .dleg .sw{ width:11px; height:11px; border-radius:3px; flex:none; }
-.lst .dleg b{ margin-left:auto; font-family:'Raleway',sans-serif; font-weight:700; color:var(--ink); }
-/* investment highlights accordion */
-.lst .ihl{ max-width:1100px; margin:0 auto; border-top:1px solid var(--divider); }
+.lst .dleg .sw{ width:9px; height:9px; border-radius:50%; flex:none; }
+.lst .dleg b{ margin-left:auto; padding-left:18px; font-weight:600; color:var(--ink); }
+/* investment highlights */
+.lst .ihl{ max-width:900px; margin:0 auto; border-top:1px solid var(--divider); }
 .lst .ih{ border-bottom:1px solid var(--divider); }
-.lst .ih summary{ list-style:none; display:grid; grid-template-columns:52px minmax(0,1fr) 34px; gap:12px; align-items:center; padding:20px 18px; cursor:pointer; transition:background .25s; }
+.lst .ih summary{ list-style:none; display:grid; grid-template-columns:48px minmax(0,1fr) 28px; gap:10px; align-items:start; padding:22px 4px; cursor:pointer; }
 .lst .ih summary::-webkit-details-marker{ display:none; }
-.lst .ih summary:hover{ background:var(--bg-alt); }
-.lst .ihn{ font-family:'Raleway',sans-serif; font-size:13px; font-weight:700; color:var(--bk2); }
-.lst .iht b{ display:block; font-family:'Raleway',sans-serif; font-weight:600; font-size:18px; color:var(--ink); }
-.lst .iht small{ display:block; font-size:13.5px; color:var(--lead); margin-top:3px; line-height:1.5; }
-.lst .tg{ width:30px; height:30px; position:relative; flex:none; }
-.lst .tg::before,.lst .tg::after{ content:""; position:absolute; left:50%; top:50%; width:18px; height:1.6px; background:var(--accent); transform:translate(-50%,-50%); transition:transform .25s; }
+.lst .ihn{ font-family:'Raleway',sans-serif; font-size:12px; font-weight:600; letter-spacing:1px; color:var(--gold-text); padding-top:4px; }
+.lst .iht b{ display:block; font-family:'Raleway',sans-serif; font-weight:500; font-size:17px; color:var(--ink); }
+.lst .iht small{ display:block; font-size:14px; color:var(--lead); margin-top:4px; line-height:1.6; }
+.lst .tg{ width:28px; height:28px; position:relative; margin-top:2px; }
+.lst .tg::before,.lst .tg::after{ content:""; position:absolute; left:50%; top:50%; width:14px; height:1.25px; background:var(--slate); transform:translate(-50%,-50%); transition:transform .25s; }
 .lst .tg::after{ transform:translate(-50%,-50%) rotate(90deg); }
-.lst details[open] > summary .tg::after{ transform:translate(-50%,-50%) rotate(0deg); }
-.lst .ih[open] summary{ background:var(--navy-ink); }
-.lst .ih[open] .iht b{ color:#fff; } .lst .ih[open] .iht small{ color:rgba(255,255,255,.72); } .lst .ih[open] .ihn{ color:var(--gold); }
-.lst .ih[open] .tg::before,.lst .ih[open] .tg::after{ background:#fff; }
-.lst .ihb{ background:var(--bg-alt); padding:22px 18px 24px 82px; display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:28px; animation:svIn .4s cubic-bezier(.22,.61,.36,1); }
-.lst .ihp p{ font-size:14.5px; line-height:1.75; color:var(--body); margin:0 0 10px; }
-.lst .ihs{ display:grid; grid-template-columns:1fr 1fr; gap:10px; align-content:start; }
-.lst .ihs div{ background:var(--surface); border:1px solid var(--divider); border-radius:10px; padding:12px 14px; }
-.lst .ihs b{ display:block; font-family:'Raleway',sans-serif; font-size:19px; font-weight:600; color:var(--accent); line-height:1.15; white-space:nowrap; }
-.lst .ihs span{ display:block; font-size:11.5px; color:var(--slate); margin-top:3px; line-height:1.35; }
-/* financial KPI tiles + revenue columns */
-.lst .kq4{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; max-width:1100px; margin:0 auto 18px; }
-.lst .kq{ background:var(--surface); border:1px solid var(--divider); border-radius:12px; padding:20px; }
-.lst .kq b{ display:block; font-family:'Raleway',sans-serif; font-weight:700; font-size:clamp(24px,2.6vw,32px); color:var(--ink); line-height:1.1; letter-spacing:-.5px; }
-.lst .kq span{ display:block; font-size:13px; font-weight:600; color:var(--ink); margin-top:8px; }
-.lst .kq small{ display:block; font-size:12px; color:var(--slate); }
-.lst .kq.kdk{ background:var(--navy-ink); border-color:var(--navy-ink); }
-.lst .kq.kdk b,.lst .kq.kdk span{ color:#fff; } .lst .kq.kdk small{ color:rgba(255,255,255,.6); }
-.lst .rtrend{ max-width:1100px; margin:0 auto 18px; background:var(--surface); border:1px solid var(--divider); border-radius:12px; padding:20px 24px 16px; }
-.lst .rtrend h4{ font-family:'Raleway',sans-serif; font-weight:600; font-size:16px; color:var(--ink); margin:0 0 6px; }
-.lst .rcols{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; align-items:end; }
-.lst .rc{ text-align:center; }
-.lst .rplot{ position:relative; height:190px; }
-.lst .rplot i{ position:absolute; left:50%; bottom:0; transform:translateX(-50%); width:min(64px,70%); height:0; background:linear-gradient(180deg,var(--bk2),var(--navy)); border-radius:6px 6px 2px 2px; transition:height 1.2s cubic-bezier(.22,.61,.36,1); }
-.lst .rc:last-child .rplot i{ background:linear-gradient(180deg,var(--gold),var(--gold-dark,#C4933A)); }
-.lst .rtrend.on .rplot i{ height:calc(var(--h) - 28px); }
-.lst .rcv{ position:absolute; left:0; right:0; bottom:0; font-family:'Raleway',sans-serif; font-size:13.5px; font-weight:700; color:var(--ink); opacity:0; transition:bottom 1.2s cubic-bezier(.22,.61,.36,1),opacity .6s .6s; }
-.lst .rtrend.on .rcv{ bottom:calc(var(--h) - 22px); opacity:1; }
-.lst .ry{ display:block; font-size:12.5px; font-weight:600; color:var(--slate); margin-top:8px; }
-.lst .rg{ display:inline-block; font-size:11px; font-weight:700; color:#2f8f57; background:rgba(47,143,87,.1); border-radius:10px; padding:1px 8px; margin-top:4px; }
-.lst .rg.muted{ color:var(--slate); background:var(--bg-alt); }
-/* earnings panel */
-.lst .epanel{ max-width:1100px; margin:0 auto; background:var(--navy-ink); color:#fff; border-radius:12px; padding:26px 28px 24px; }
-.lst .ep-h h3{ font-family:'Raleway',sans-serif; font-weight:600; font-size:19px; color:#fff; }
-.lst .ep-h p{ font-size:13.5px; color:rgba(255,255,255,.65); margin:4px 0 0; max-width:520px; }
-.lst .ep-ctl{ display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap; margin-top:20px; padding:18px 0; border-top:1px solid rgba(255,255,255,.12); border-bottom:1px solid rgba(255,255,255,.12); }
-.lst .etg{ display:flex; gap:20px; flex-wrap:wrap; }
-.lst .tgrp > span{ display:block; font-size:12px; color:rgba(255,255,255,.6); margin-bottom:7px; }
-.lst .etsw{ display:inline-flex; border:1px solid rgba(255,255,255,.22); border-radius:6px; overflow:hidden; }
-.lst .etsw button{ border:0; background:none; color:rgba(255,255,255,.78); font:600 13px 'Open Sans',sans-serif; padding:0 15px; min-height:44px; cursor:pointer; transition:background .2s,color .2s; }
-.lst .etsw button + button{ border-left:1px solid rgba(255,255,255,.14); }
-.lst .etsw button[aria-pressed="true"]{ background:var(--gold); color:#12233c; }
+.lst .ih[open] .tg::after{ transform:translate(-50%,-50%) rotate(0deg); }
+.lst .ihb{ display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:40px; padding:0 4px 28px 62px; animation:txIn .35s ease; }
+/* financials */
+.lst .kpis.k4{ grid-template-columns:repeat(4,1fr); max-width:1040px; }
+.lst .kpi .kx{ font-size:12px; color:var(--slate); margin-top:6px; }
+.lst .rtrend{ max-width:900px; margin:64px auto 0; }
+.lst .rcols{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; margin-top:22px; border-bottom:1px solid var(--divider); }
+.lst .rc{ text-align:center; padding-bottom:16px; }
+.lst .rplot{ position:relative; height:180px; }
+.lst .rplot i{ position:absolute; left:50%; bottom:0; transform:translateX(-50%); width:min(56px,60%); height:0; background:var(--bk2); border-radius:4px 4px 0 0; transition:height 1.2s cubic-bezier(.22,.61,.36,1); }
+.lst .rc:last-child .rplot i{ background:var(--accent); }
+.lst .rtrend.on .rplot i{ height:calc(var(--h) - 26px); }
+.lst .rcv{ position:absolute; left:0; right:0; bottom:0; font-size:13px; font-weight:600; color:var(--ink); opacity:0; transition:bottom 1.2s cubic-bezier(.22,.61,.36,1),opacity .6s .6s; }
+.lst .rtrend.on .rcv{ bottom:calc(var(--h) - 20px); opacity:1; }
+.lst .ry{ display:block; font-size:12.5px; font-weight:600; color:var(--ink); margin-top:10px; }
+.lst .rg{ display:block; font-size:11.5px; color:var(--slate); margin-top:2px; }
+.lst .epanel{ max-width:1040px; margin:64px auto 0; border:1px solid var(--divider); border-radius:18px; background:var(--surface); padding:34px 36px 30px; }
+.lst .ep-top{ display:flex; justify-content:space-between; gap:28px; align-items:flex-start; flex-wrap:wrap; }
+.lst .ep-top > div:first-child{ max-width:560px; }
+.lst .ep-top .small{ margin-top:4px; }
+.lst .etg{ display:flex; gap:12px; flex-wrap:wrap; margin-top:18px; }
+.lst .etg .seg2{ margin:0; }
+.lst .etg .seg2 button{ min-height:40px; font-size:13px; }
+.lst .etg .seg2 button[aria-pressed="true"]{ background:var(--surface); color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.1); }
 .lst .ep-out{ text-align:right; }
-.lst .ep-out b{ display:block; font-family:'Raleway',sans-serif; font-weight:700; font-size:clamp(32px,4vw,44px); line-height:1; letter-spacing:-1px; }
-.lst .ep-out span{ display:block; font-size:12.5px; color:rgba(255,255,255,.65); margin-top:6px; }
-.lst .wf{ display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:10px; padding:26px 0 8px; border-bottom:1px solid rgba(255,255,255,.12); }
-.lst .wf-plot{ position:relative; height:220px; border-bottom:1px solid rgba(255,255,255,.25); }
-.lst .wf-b{ position:absolute; left:16%; right:16%; bottom:0; height:0; border-radius:3px; background:#7b8696; transition:height .8s cubic-bezier(.22,.61,.36,1),bottom .8s cubic-bezier(.22,.61,.36,1),background .3s; }
-.lst .wf-v{ position:absolute; left:0; right:0; text-align:center; font-family:'Raleway',sans-serif; font-size:12px; font-weight:700; white-space:nowrap; transition:bottom .8s cubic-bezier(.22,.61,.36,1); }
+.lst .ep-out b{ display:block; font-family:'Raleway',sans-serif; font-weight:200; font-size:clamp(36px,4.4vw,48px); letter-spacing:-1.5px; color:var(--accent); line-height:1; }
+.lst .ep-out span{ display:block; font-size:12.5px; color:var(--slate); margin-top:8px; line-height:1.5; }
+.lst .wf{ display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:12px; margin-top:44px; }
+.lst .wf-plot{ position:relative; height:220px; border-bottom:1px solid var(--divider); }
+.lst .wf-b{ position:absolute; left:20%; right:20%; bottom:0; height:0; border-radius:3px 3px 0 0; background:#D8DEE6; transition:height .8s cubic-bezier(.22,.61,.36,1),bottom .8s cubic-bezier(.22,.61,.36,1),background .3s; }
+.lst .wf-v{ position:absolute; left:0; right:0; text-align:center; font-size:12px; font-weight:600; color:var(--ink); white-space:nowrap; transition:bottom .8s cubic-bezier(.22,.61,.36,1); }
 .lst .wf-c.base .wf-b{ background:var(--bk2); }
-.lst .wf-c.neg .wf-b{ background:rgba(255,255,255,.28); }
 .lst .wf-c.pos .wf-b{ background:var(--gold); }
-.lst .wf-c.res .wf-b{ background:#fff; }
-.lst .wf-c.off .wf-v{ color:rgba(255,255,255,.4); font-weight:500; }
-.lst .wf-l{ display:block; text-align:center; font-size:11.5px; color:rgba(255,255,255,.7); margin-top:8px; line-height:1.3; }
-.lst .bt-open{ margin-top:16px; background:none; border:0; border-bottom:1px solid rgba(255,255,255,.4); color:#fff; font:600 13.5px 'Open Sans',sans-serif; padding:4px 0; cursor:pointer; text-transform:none; }
-.lst .bt-open:hover{ border-color:var(--gold); }
-.lst .bwrap{ margin-top:20px; padding-top:20px; border-top:1px solid rgba(255,255,255,.12); animation:svIn .4s ease; }
-.lst .bcols{ display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:34px; }
-.lst .bcols h4{ font-size:13px; font-weight:700; color:#fff; margin:0 0 12px; }
-.lst .bb{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; align-items:center; padding:6px 0; font-size:13px; }
-.lst .bl{ color:rgba(255,255,255,.82); } .lst .bl small{ display:block; font-size:11px; color:rgba(255,255,255,.5); }
+.lst .wf-c.res .wf-b{ background:var(--accent); }
+.lst .wf-c.off .wf-v{ color:var(--slate); font-weight:400; }
+.lst .wf-l{ display:block; text-align:center; font-size:11.5px; color:var(--slate); margin-top:10px; line-height:1.3; }
+.lst .bt-open{ margin-top:26px; background:none; border:0; border-bottom:1px solid currentColor; padding:0 0 1px; color:var(--accent); font:600 13px 'Open Sans',sans-serif; cursor:pointer; }
+.lst .bwrap{ margin-top:24px; padding-top:24px; border-top:1px solid var(--divider); animation:txIn .35s ease; }
+.lst .bcols{ display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:44px; }
+.lst .bcols .lbl2{ margin-bottom:12px; }
+.lst .bb{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px; align-items:center; padding:8px 0; border-bottom:1px solid var(--divider); font-size:13.5px; }
+.lst .bl{ color:var(--body); } .lst .bl small{ display:block; font-size:11.5px; color:var(--slate); }
 .lst .bt{ display:flex; align-items:center; gap:8px; }
-.lst .bt i{ display:block; height:12px; background:var(--bk2); border-radius:2px; }
-.lst .bt i.neg{ background:rgba(255,255,255,.35); }
-.lst .bt em{ font-style:normal; font-weight:600; color:#fff; white-space:nowrap; font-size:12.5px; }
-.lst .bb.bni .bt i{ background:rgba(255,255,255,.6); }
-.lst .bb.tot{ border-top:1px solid rgba(255,255,255,.2); margin-top:6px; padding-top:10px; }
-.lst .bb.tot .bl{ color:#fff; font-weight:700; } .lst .bb.tot .bt i{ background:var(--gold); }
-.lst .epanel .eq{ margin:0; padding:0; list-style:none; display:grid; gap:9px; }
-.lst .epanel .eq li{ position:relative; padding-left:16px; font-size:13px; color:rgba(255,255,255,.82); line-height:1.6; }
-.lst .epanel .eq li::before{ content:""; position:absolute; left:0; top:9px; width:5px; height:5px; border-radius:50%; background:var(--gold); }
-/* transaction grid */
-.lst .txg{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; max-width:1100px; margin:40px auto 0; }
-.lst .txc{ border:1px solid var(--divider); border-left:3px solid var(--navy); background:var(--surface); border-radius:4px; padding:20px 20px; transition:transform .2s,box-shadow .2s; }
-.lst .txc:hover{ transform:translateY(-2px); box-shadow:0 10px 26px rgba(18,35,60,.08); }
-.lst .txc h3{ font-family:'Raleway',sans-serif; font-size:16px; font-weight:600; margin:0 0 8px; color:var(--ink); }
-.lst .txc p{ font-size:13.5px; color:var(--lead); margin:0; line-height:1.65; }
-.lst .txc.kdk{ background:var(--navy-ink); border-color:var(--navy-ink); border-left-color:var(--gold); }
-.lst .txc.kdk h3{ color:#fff; } .lst .txc.kdk p{ color:rgba(255,255,255,.78); }
-.lst .fitc ul{ list-style:none; margin:0; padding:0; display:grid; gap:7px; }
-.lst .fitc li{ position:relative; padding-left:16px; font-size:13.5px; color:var(--lead); line-height:1.5; }
-.lst .fitc li::before{ content:""; position:absolute; left:0; top:9px; width:8px; height:1.5px; background:var(--gold); }
-/* advisor block */
-.lst .advx{ max-width:1100px; margin:22px auto 0; display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); border-radius:12px; overflow:hidden; background:var(--navy-ink); color:#fff; }
-.lst .advx-l{ padding:36px 34px; }
-.lst .advx-l .eyebrow{ color:var(--gold); }
-.lst .advx-l h3{ font-family:'Raleway',sans-serif; font-weight:600; font-size:clamp(21px,2.2vw,26px); line-height:1.25; color:#fff; margin:10px 0 10px; }
-.lst .advx-l p{ font-size:14px; line-height:1.7; color:rgba(255,255,255,.72); max-width:440px; margin:0; }
-.lst .advx-b{ display:flex; gap:10px; flex-wrap:wrap; margin-top:22px; }
-.lst .advx-r{ background:rgba(255,255,255,.06); padding:32px 34px; }
-.lst .advx-logo{ display:inline-flex; background:#fff; border-radius:8px; padding:10px 14px; margin-bottom:16px; }
-.lst .advx-logo img{ height:34px; width:auto; display:block; }
-.lst .advx-r dl{ margin:0; display:grid; gap:2px; }
-.lst .advx-r dt{ font-size:11.5px; color:rgba(255,255,255,.5); margin-top:10px; }
-.lst .advx-r dd{ margin:0; font-size:14.5px; color:#fff; }
-.lst .advx-r dd b{ font-weight:600; } .lst .advx-r dd small{ display:block; font-size:12px; color:rgba(255,255,255,.6); }
-.lst .advx-r a{ color:#fff; text-decoration:none; border-bottom:1px solid rgba(255,255,255,.4); }
-.lst .advx-r a:hover{ border-color:var(--gold); }
-.lst .ldisc{ max-width:1100px; margin:30px auto 0; padding-top:18px; border-top:1px solid var(--divider); font-size:12px; color:var(--slate); line-height:1.7; }
-.lst .ldisc .dh{ display:block; margin:0 0 6px; font-size:11px; letter-spacing:1.4px; }
-.lst .ldisc b{ display:block; font-family:'Raleway',sans-serif; letter-spacing:1.4px; text-transform:uppercase; font-size:10px; margin-top:10px; font-weight:600; color:var(--ink); }
+.lst .bt i{ display:block; height:8px; background:var(--gold); border-radius:4px; }
+.lst .bt i.neg{ background:#D8DEE6; } .lst .bt i.base{ background:var(--bk2); }
+.lst .bt em{ font-style:normal; font-weight:600; color:var(--ink); white-space:nowrap; font-size:12.5px; }
+.lst .bb.tot{ border-bottom:0; } .lst .bb.tot .bl{ font-weight:600; color:var(--ink); } .lst .bb.tot .bt i{ background:var(--accent); }
+.lst .eq{ margin:0; padding:0; list-style:none; }
+.lst .eq li{ position:relative; padding:8px 0 8px 16px; font-size:13.5px; color:var(--lead); line-height:1.65; border-bottom:1px solid var(--divider); }
+.lst .eq li::before{ content:""; position:absolute; left:0; top:17px; width:5px; height:5px; border-radius:50%; background:var(--gold); }
+/* transaction */
+.lst .txg{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:40px 44px; max-width:1040px; margin:64px auto 0; }
+.lst .txc{ border-top:2px solid var(--gold); padding-top:18px; }
+.lst .txc .h4x{ margin-bottom:8px; }
+.lst .fitl{ list-style:none; margin:0; padding:0; }
+.lst .fitl li{ font-size:14px; color:var(--lead); line-height:1.6; padding:3px 0; }
+/* advisor */
+.lst .advx{ max-width:1040px; margin:28px auto 0; background:var(--surface); border:1px solid var(--divider); border-radius:18px; padding:28px 32px; display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1.3fr) auto; gap:30px; align-items:center; }
+.lst .advx-who{ display:flex; align-items:center; gap:22px; }
+.lst .advx-logo{ height:40px; width:auto; max-width:130px; object-fit:contain; flex:none; padding-right:22px; border-right:1px solid var(--divider); box-sizing:content-box; }
+.lst .advx-who b{ display:block; font-family:'Raleway',sans-serif; font-weight:500; font-size:17px; color:var(--ink); margin-top:4px; }
+.lst .advx-who span{ display:block; font-size:12.5px; color:var(--slate); margin-top:2px; }
+.lst .advx-ct{ margin:0; display:grid; grid-template-columns:repeat(3,auto); gap:4px 26px; justify-content:start; }
+.lst .advx-ct dt{ font-family:'Raleway',sans-serif; font-size:10px; letter-spacing:1.4px; text-transform:uppercase; font-weight:600; color:var(--slate); }
+.lst .advx-ct dd{ margin:4px 0 0; font-size:13.5px; color:var(--ink); }
+.lst .advx-ct a{ color:var(--accent); text-decoration:none; border-bottom:1px solid currentColor; }
+.lst .ldisc{ max-width:760px; margin:40px auto 0; text-align:center; font-size:11.5px; color:var(--slate); line-height:1.75; }
+.lst .ldisc span{ display:inline-block; margin-top:8px; font-family:'Raleway',sans-serif; font-size:10px; letter-spacing:1.4px; text-transform:uppercase; font-weight:600; }
+/* brokerage listings: one accent from the brokerage, a quiet band */
+.lst.branded .factband{ background:linear-gradient(115deg,var(--navy-band),var(--band2)); }
+/* brokerage header: the brokerage's logo, nav and buttons replace Exio's on its listings */
+.hdr-bk{ display:none; }
+body.bk-mode .hdr > .hdr-in:not(.hdr-bk){ display:none; }
+body.bk-mode .hdr > .hdr-bk{ display:flex; }
+.hdr-bk .bk-logo img{ height:34px; width:auto; display:block; }
+.hdr-bk .bk-nav{ display:flex; gap:26px; margin-left:22px; }
+.hdr-bk .bk-nav a{ font-size:14px; font-weight:600; color:var(--ink); text-decoration:none; }
+.hdr-bk .bk-nav a.on{ color:var(--bkg); }
+.hdr-bk .bk-cta{ margin-left:auto; display:flex; gap:10px; }
+.hdr-bk .bk-cta a{ display:inline-flex; align-items:center; min-height:40px; padding:0 20px; border-radius:8px; font-size:14px; font-weight:600; text-decoration:none; border:1.5px solid var(--bkg); }
+.hdr-bk .bk-cta .o{ color:var(--bkgt); background:transparent; }
+.hdr-bk .bk-cta .f{ color:#fff; background:var(--bkg); }
 /* buyer profile dialog */
 .pills{ display:flex; flex-wrap:wrap; gap:8px; }
 .pills label{ position:relative; border:1.5px solid var(--divider); border-radius:20px; padding:7px 14px; font-size:13px; cursor:pointer; color:var(--ink); margin:0; text-transform:none; letter-spacing:0; font-family:'Open Sans',sans-serif; font-weight:500; }
@@ -770,43 +715,33 @@ a.tcard:hover{ border-color:var(--navy); }
 .pf-q{ font-family:'Raleway',sans-serif; font-size:10.5px; letter-spacing:1.3px; text-transform:uppercase; font-weight:600; color:var(--slate); margin:4px 0 8px 2px; }
 #dlgProfile{ width:min(640px,calc(100vw - 32px)); }
 #dlgProfile .dlg-b{ max-height:min(64vh,640px); overflow:auto; }
-/* branded listings */
-.lst.branded .factband{ background:linear-gradient(115deg,var(--navy),var(--navy-deep)); }
-.lst.branded .svc2 .sn{ background:rgba(0,0,0,.06); }
 /* responsive */
 @media (max-width:980px){
-  .lst .segs{ grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .lst .kq4{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .lst .segs{ grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:34px; }
+  .lst .segc:nth-child(3){ border-left:0; }
+  .lst .kpis.k4{ grid-template-columns:repeat(2,1fr); }
   .lst .txg{ grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .lst .hstats{ grid-template-columns:repeat(3,minmax(0,1fr)); }
-  .lst .hstats > div:nth-child(4){ border-left:0; padding-left:0; }
+  .lst .advx{ grid-template-columns:1fr; }
+  .hdr-bk .bk-nav{ display:none; }
 }
-@media (max-width:860px){
-  .lst .dealbox,.lst .dgrid,.lst .advx,.lst .svcd-b,.lst .ihb,.lst .bcols{ grid-template-columns:1fr; }
-  .lst .svx{ grid-template-columns:1fr; }
-  .lst .ihb{ padding-left:18px; }
-  .lst .toc-grid{ grid-template-columns:repeat(3,1fr); }
+@media (max-width:760px){
+  .lst .svx,.lst .dgrid,.lst .ihb,.lst .bcols{ grid-template-columns:1fr; }
+  .lst .ihb{ padding-left:4px; gap:22px; }
   .lst .ep-out{ text-align:left; }
-  .lst .wf-l{ font-size:10px; }
-  .lst .wf-v{ font-size:10px; }
-  .lst .wf-plot{ height:180px; }
+  .lst .wf{ grid-auto-columns:84px; gap:8px; overflow-x:auto; padding-bottom:10px; }
+  .lst .advx-ct{ grid-template-columns:1fr; }
   .pf-grid{ grid-template-columns:1fr; }
+  .hdr-bk .bk-cta .o{ display:none; }
 }
 @media (max-width:600px){
   .lst .segs,.lst .txg{ grid-template-columns:1fr; }
-  .lst .hstats{ grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .lst .hstats > div{ border-left:0; padding-left:0; }
-  .lst .drow{ flex-direction:column; align-items:stretch; }
-  .lst .dwrap{ margin:0 auto; }
-  .lst .wf{ grid-auto-columns:84px; gap:6px; overflow-x:auto; scroll-snap-type:x proximity; padding-bottom:12px; }
-  .lst .wf-c{ scroll-snap-align:start; }
-  .lst .wf-v{ font-size:10.5px; }
-  .lst .ih summary{ grid-template-columns:34px minmax(0,1fr) 28px; padding:16px 6px; }
-  .lst .iht b{ font-size:16px; }
-  .lst .advx-l,.lst .advx-r,.lst .epanel{ padding:24px 20px; }
-  .lst .lnav .btn-sm{ display:none; }
+  .lst .segc{ border-left:0; padding:0; }
+  .lst .ih summary{ grid-template-columns:34px minmax(0,1fr) 24px; }
+  .lst .epanel{ padding:24px 20px; }
+  .lst .advx-who{ flex-direction:column; align-items:flex-start; }
+  .lst .advx-logo{ border-right:0; padding-right:0; }
 }
-@media (prefers-reduced-motion:reduce){ .lst .svcd.in,.lst .ihb,.lst .bwrap{ animation:none; } }
+@media (prefers-reduced-motion:reduce){ .lst .rm[open] > *,.lst .ihb,.lst .bwrap{ animation:none; } }
 /* preview switcher */
 .pswitch{ position:fixed; left:50%; transform:translateX(-50%); bottom:calc(18px + env(safe-area-inset-bottom,0px)); z-index:70; background:#12233c; color:#fff; border-radius:40px; padding:6px; display:none; align-items:center; gap:4px; box-shadow:0 14px 40px rgba(0,0,0,.3); }
 .pswitch.show{ display:flex; }
@@ -1541,6 +1476,7 @@ dialog::backdrop{ background:rgba(15,28,48,.55); }
   <button class="burger" id="burger" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><svg><use href="#i-menu"/></svg></button>
  </div>
 
+ <div class="wrap hdr-in hdr-bk" id="hdrBk"><a class="bk-logo" href="#/buy" aria-label="Businesses for sale"><img src="" alt=""></a><nav class="bk-nav" aria-label="Brokerage"><a class="on" href="#/buy">Businesses For Sale</a><a href="#/sell">Sell Your Business</a><a href="#/about">About</a></nav><div class="bk-cta"><a class="o" href="#/login">Log In</a><a class="f" href="#/contact">Contact Us</a></div></div>
  <div class="mega" id="mega-sell">
   <div class="wrap mega-in">
    <div class="mega-col"><h3>Sell your business</h3>
@@ -2907,8 +2843,8 @@ function limgStyle(l){ return LIMG[l.slug]?' style="background-image:linear-grad
    Listings without a broker show Exio's own brand and advisor. */
 var BROKERS={
  ecg:{name:'Exit Consulting Group',city:'San Diego, California',logo:ECG_LOGO,web:'',
-  c:{navy:'#4A4D4F',deep:'#3A3C3E',ink:'#26282A',gold:'#F3B023',goldText:'#9A6A08',goldSoft:'#FEF5E1',accent:'#4A4D4F',bk2:'#B1B3B2'},
-  hero:'linear-gradient(100deg,rgba(38,40,42,.93) 0%,rgba(74,77,79,.76) 45%,rgba(243,176,35,.34) 100%)',
+  c:{navy:'#4A4D4F',deep:'#3A3C3E',gold:'#F3B023',goldText:'#9A6A08',goldSoft:'#FEF5E1',accent:'#A87410',bk2:'#B1B3B2',band:'#4A4D4F',band2:'#6B6E70'},
+  hero:'linear-gradient(100deg,rgba(104,70,6,.86) 0%,rgba(168,116,16,.66) 45%,rgba(243,176,35,.38) 100%)',
   advisor:{name:'[Listing advisor name]',creds:'[Credentials]',title:'Listing advisor, Exit Consulting Group',email:'',phone:'',cal:''}}
 };
 var EXIO_ADV={name:'[Listing advisor name]',creds:'',title:'Listing advisor, Exio',email:'info@goexio.com',phone:'',web:'goexio.com'};
@@ -2973,19 +2909,17 @@ function lockCard(need,title,desc){
 }
 function gated(need){ return RANK[level]<RANK[need]; }
 
-/* ---------- tx8 (Dec 7, Tera): expanded, interactive listing teaser ---------- */
+/* ---------- tx9 (Dec 8, Tera): expanded listing teaser in Exio's listing style; brokerage-brandable ---------- */
 var EXIO_LOGO=(document.querySelector('.hdr .brand .logo-n')||{}).src||'';
-var earn={basis:'ebitda',re:false,open:false}, spyIO=null, animIO=null;
+var earn={basis:'ebitda',re:false,open:false}, animIO=null;
 function fmM(n,sign){ var a=Math.abs(n), s=n<0?'-':(sign&&n>0?'+':''); return a>=1?s+'$'+a.toFixed(2)+'M':s+'$'+(a*1000).toFixed(1)+'K'; }
-function cAttr(o){ if(!o)return ''; return ' data-count-to="'+o.to+'"'+(o.from!=null?' data-count-from="'+o.from+'"':'')+(o.d?' data-decimals="'+o.d+'"':'')+(o.pre?' data-prefix="'+o.pre+'"':'')+(o.suf?' data-suffix="'+o.suf+'"':''); }
-function shx(eb,t,sub,left){ return '<div class="shead'+(left?' left':'')+'"><span class="eyebrow">'+eb+'</span><h2 class="stitle">'+t+'</h2><div class="grule"></div>'+(sub?'<p class="sub">'+esc(sub)+'</p>':'')+'</div>'; }
-function hd(l,k,eb,def){ var h=l.heads&&l.heads[k]; return shx(eb,h?esc(h[0]):def,h?h[1]:''); }
-var SEGC=['var(--navy)','var(--gold)','var(--bk2)','var(--slate)'];
+function sh(eb,t){ return '<div class="shead"><span class="eyebrow">'+eb+'</span><h2 class="stitle">'+t+'</h2><div class="grule"></div></div>'; }
+var SEGC=['var(--accent)','var(--bk2)','#C9D3E0','var(--slate)'];
 function donut(d){
- var C=2*Math.PI*42, off=0;
- var segs=d[2].map(function(s,i){ var len=s[1]/100*C, o=off; off+=len; return '<circle class="dn-s" data-i="'+i+'" cx="60" cy="60" r="42" stroke="'+SEGC[i%4]+'" stroke-dasharray="0 '+C.toFixed(1)+'" data-da="'+Math.max(0,len-1.5).toFixed(1)+' '+(C-len+1.5).toFixed(1)+'" stroke-dashoffset="'+(-o).toFixed(1)+'" transform="rotate(-90 60 60)"/>'; }).join('');
- return '<div class="dcard"><h4>'+esc(d[0])+'</h4><p>'+esc(d[1])+'</p><div class="drow"><div class="dwrap"><svg viewBox="0 0 120 120" class="dn" aria-hidden="true"><circle class="dn-bg" cx="60" cy="60" r="42"/>'+segs+'</svg><div class="dn-c"><b>'+d[2][0][1]+'%</b><span>'+esc(d[2][0][0])+'</span></div></div>'+
-  '<ul class="dleg">'+d[2].map(function(s,i){ return '<li data-i="'+i+'" tabindex="0"><span class="sw" style="background:'+SEGC[i%4]+'"></span>'+esc(s[0])+'<b>'+s[1]+'%</b></li>'; }).join('')+'</ul></div></div>';
+ var C=2*Math.PI*44, off=0;
+ var segs=d[2].map(function(s,i){ var len=s[1]/100*C, o=off; off+=len; return '<circle class="dn-s" data-i="'+i+'" cx="60" cy="60" r="44" stroke="'+SEGC[i%4]+'" stroke-dasharray="0 '+C.toFixed(1)+'" data-da="'+Math.max(0,len-1.2).toFixed(1)+' '+(C-len+1.2).toFixed(1)+'" stroke-dashoffset="'+(-o).toFixed(1)+'" transform="rotate(-90 60 60)"/>'; }).join('');
+ return '<div class="dcard"><h3 class="h4x">'+esc(d[0])+'</h3><p class="small">'+esc(d[1])+'</p><div class="dwrap"><svg viewBox="0 0 120 120" class="dn" aria-hidden="true"><circle class="dn-bg" cx="60" cy="60" r="44"/>'+segs+'</svg><div class="dn-c"><b>'+d[2][0][1]+'%</b><span>'+esc(d[2][0][0])+'</span></div></div>'+
+  '<ul class="dleg">'+d[2].map(function(s,i){ return '<li data-i="'+i+'" tabindex="0"><span class="sw" style="background:'+SEGC[i%4]+'"></span>'+esc(s[0])+'<b>'+s[1]+'%</b></li>'; }).join('')+'</ul></div>';
 }
 function wfCols(l){
  var b=l.bridge, p=b.pl, e=p.rev-p.cogs-p.opex, norm=b.adj.filter(function(a){return a[3];}).reduce(function(s,a){return s+a[1];},0), adj=e+norm, cur=adj, out=[];
@@ -2993,7 +2927,7 @@ function wfCols(l){
  out.push(['Cost of sales',p.rev-p.cogs,p.rev,'neg',-p.cogs]);
  out.push(['Operating expenses',e,p.rev-p.cogs,'neg',-p.opex]);
  out.push(['Normalizations',e,adj,'pos',norm]);
- var on=earn.basis==='sde'; out.push(['Owner-operator add-back',cur,on?cur+b.owner[0]:cur,on?'pos':'off',on?b.owner[0]:0]); if(on)cur+=b.owner[0];
+ var on=earn.basis==='sde'; out.push(['Owner add-back',cur,on?cur+b.owner[0]:cur,on?'pos':'off',on?b.owner[0]:0]); if(on)cur+=b.owner[0];
  if(b.rent){ var r=earn.re; out.push(['Market rent',cur,r?cur+b.rent[0]:cur,r?'pos':'off',r?b.rent[0]:0]); if(r)cur+=b.rent[0]; }
  out.push([earn.basis==='sde'?'SDE':'Adj. EBITDA',0,cur,'res',cur]);
  return out;
@@ -3005,18 +2939,18 @@ function bridgeHTML(l){
  if(earn.basis==='sde')rows.push([b.owner[1],b.owner[0],'',1]); if(earn.re&&b.rent)rows.push([b.rent[1],b.rent[0],'',1]);
  rows.push([earnLbl(),v,'',2]);
  var mx=Math.max.apply(null,rows.map(function(r){return Math.abs(r[1]);}));
- return '<div class="bcols"><div><h4>Reported net income to the selected basis</h4><div class="bbars">'+rows.map(function(r){
-   return '<div class="bb'+(r[3]===2?' tot':'')+(r[3]===0?' bni':'')+'"><span class="bl">'+esc(r[0])+(r[2]?'<small>'+esc(r[2])+'</small>':'')+'</span><span class="bt"><i class="'+(r[1]<0?'neg':'')+'" style="width:'+Math.max(1.5,Math.abs(r[1])/mx*100).toFixed(1)+'%"></i><em>'+fmM(r[1],r[3]===1)+'</em></span></div>';
-  }).join('')+'</div></div>'+(l.quality?'<div><h4>Earnings quality, disclosed</h4><ul class="eq">'+l.quality.map(function(q){return '<li>'+esc(q)+'</li>';}).join('')+'</ul></div>':'')+'</div>';
+ return '<div class="bcols"><div><p class="lbl2">Reported net income to the selected basis</p>'+rows.map(function(r){
+   return '<div class="bb'+(r[3]===2?' tot':'')+'"><span class="bl">'+esc(r[0])+(r[2]?'<small>'+esc(r[2])+'</small>':'')+'</span><span class="bt"><i class="'+(r[1]<0?'neg':(r[3]===0?'base':''))+'" style="width:'+Math.max(1.5,Math.abs(r[1])/mx*100).toFixed(1)+'%"></i><em>'+fmM(r[1],r[3]===1)+'</em></span></div>';
+  }).join('')+'</div>'+(l.quality?'<div><p class="lbl2">Earnings quality, disclosed</p><ul class="eq">'+l.quality.map(function(q){return '<li>'+esc(q)+'</li>';}).join('')+'</ul></div>':'')+'</div>';
 }
 function earnHTML(l){
  var b=l.bridge, cols=wfCols(l);
- return '<div class="ep-h"><div><h3>Earnings on your terms</h3><p>Set the earnings basis and the real estate treatment. The waterfall and the figure follow.</p></div></div>'+
-  '<div class="ep-ctl"><div class="etg"><div class="tgrp"><span>Earnings basis</span><div class="etsw" role="group" aria-label="Earnings basis"><button type="button" data-earn="basis:ebitda" aria-pressed="'+(earn.basis==='ebitda')+'">Adj. EBITDA</button><button type="button" data-earn="basis:sde" aria-pressed="'+(earn.basis==='sde')+'">SDE</button></div></div>'+
-  (b.rent?'<div class="tgrp"><span>Real estate</span><div class="etsw" role="group" aria-label="Real estate"><button type="button" data-earn="re:0" aria-pressed="'+(!earn.re)+'">Leased</button><button type="button" data-earn="re:1" aria-pressed="'+earn.re+'">Acquired</button></div></div>':'')+
-  '</div><div class="ep-out"><b id="epVal">'+fmM(earnVal(l))+'</b><span id="epCap">'+esc(earnLbl())+', '+(earnVal(l)/b.pl.rev*100).toFixed(1)+'% of revenue</span></div></div>'+
+ return '<div class="ep-top"><div><h3 class="h4x">Earnings on your terms</h3><p class="small">Choose the earnings basis and the real estate treatment. The chart and the figure update.</p>'+
+  '<div class="etg"><div class="seg2" role="group" aria-label="Earnings basis"><button type="button" data-earn="basis:ebitda" aria-pressed="'+(earn.basis==='ebitda')+'">Adj. EBITDA</button><button type="button" data-earn="basis:sde" aria-pressed="'+(earn.basis==='sde')+'">SDE</button></div>'+
+  (b.rent?'<div class="seg2" role="group" aria-label="Real estate"><button type="button" data-earn="re:0" aria-pressed="'+(!earn.re)+'">Building Leased</button><button type="button" data-earn="re:1" aria-pressed="'+earn.re+'">Building Acquired</button></div>':'')+'</div></div>'+
+  '<div class="ep-out"><b id="epVal">'+fmM(earnVal(l))+'</b><span id="epCap">'+esc(earnLbl())+'<br>'+(earnVal(l)/b.pl.rev*100).toFixed(1)+'% of revenue</span></div></div>'+
   '<div class="wf" id="wf">'+cols.map(function(c,i){ return '<div class="wf-c" data-i="'+i+'"><div class="wf-plot"><span class="wf-v"></span><i class="wf-b"></i></div><span class="wf-l">'+esc(c[0])+'</span></div>'; }).join('')+'</div>'+
-  '<button type="button" class="bt-open" id="btOpen" aria-expanded="'+earn.open+'">'+(earn.open?'Close':'Open')+' the adjustment bridge and basis of presentation</button>'+
+  '<button type="button" class="bt-open" id="btOpen" aria-expanded="'+earn.open+'">'+(earn.open?'Hide':'View')+' The Adjustment Bridge</button>'+
   '<div class="bwrap" id="bWrap"'+(earn.open?'':' hidden')+'>'+bridgeHTML(l)+'</div>';
 }
 function paintWf(l,first){
@@ -3027,52 +2961,46 @@ function paintWf(l,first){
   bar.style.bottom=lo+'%'; bar.style.height=(first?0:Math.max(c[3]==='off'?0:.8,hi-lo))+'%';
   v.style.bottom='calc('+(first?lo:hi)+'% + 6px)'; v.textContent=c[3]==='off'?'Off':fmM(c[4],c[3]==='pos');
  });
- var val=earnVal(l); if($('#epVal')){ $('#epVal').textContent=fmM(val); $('#epCap').textContent=earnLbl()+', '+(val/l.bridge.pl.rev*100).toFixed(1)+'% of revenue'; }
+ var val=earnVal(l); if($('#epVal')){ $('#epVal').textContent=fmM(val); $('#epCap').innerHTML=esc(earnLbl())+'<br>'+(val/l.bridge.pl.rev*100).toFixed(1)+'% of revenue'; }
  if($('#bWrap'))$('#bWrap').innerHTML=bridgeHTML(l);
 }
 
 function buildListing(l){
  var full=!!l.full, h='', yrs=new Date().getFullYear()-l.founded, bk=brokerOf(l), adv=advOf(l);
- var toc=[['overview','building','Company Overview','public','Company'],['facts','doc','Fact Sheet','public','Fact sheet']];
- if(l.video)toc.push(['video','video','Company Video','public','Video']);
- if(l.services)toc.push(['services','box','Products and Services','public','Business']);
- if(l.invest)toc.push(['highlights','star','Investment Highlights','public','Highlights']);
- toc.push(['financials','bars','Financial Snapshot','nda','Financials'],['customers','users','Customers and Contracts','nda','Customers'],['market','star','Market Position','nda','Market'],['swot','grid4','SWOT Analysis','nda','SWOT'],['growth','trend','Growth Plan','nda','Growth'],['dataroom','sheet','Data Room','exclusive','Data room'],['transition','flag','Acquisition and Transition','public','Transaction'],['contact','mail','Talk to the Advisor','public','Contact']);
- var mainAct=gated('nda')?(isPend()?['','Access Pending']:['nda','Sign The NDA']):(gated('exclusive')?['exclusive','Request Access']:['ioi','Submit An IOI']);
- // brand bar + hero
- if(bk) h+='<div class="ecg-lbar"><div class="wrap"><span class="ecg-lb-l">'+(bk.logo?'<img src="'+bk.logo+'" alt="'+esc(bk.name)+' logo">':'')+'<b>'+esc(bk.name)+'</b></span><span class="ecg-lb-r">Listed on the Exio Marketplace by '+esc(bk.name)+(bk.city?', '+esc(bk.city):'')+'</span></div></div>';
- var hs=l.heroStats||[[String(l.founded),'Founded',yrs+' years in operation',{to:l.founded,from:l.founded-15}],[String(l.emp),'Employees','Full-time team',{to:l.emp}],[money(l.rev),'TTM revenue',l.growth?l.growth+'% average annual growth':'Trailing twelve months',l.rev>=1?{to:l.rev,d:1,pre:'$',suf:'M'}:null],[money(l.ebitda),'EBITDA',(l.ebitda/l.rev*100).toFixed(1)+'% of revenue',l.ebitda>=1?{to:l.ebitda,d:1,pre:'$',suf:'M'}:null],[money(l.price),'Asking price',(l.price/l.ebitda).toFixed(1)+'x EBITDA',l.price>=1?{to:l.price,d:1,pre:'$',suf:'M'}:null]];
- h+='<div class="l-hero"'+(LIMG[l.slug]?' style="background-image:'+(bk?bk.hero:'linear-gradient(100deg,rgba(15,28,48,.92) 0%,rgba(15,28,48,.72) 45%,rgba(15,28,48,.35) 100%)')+',url('+LIMG[l.slug]+');background-size:cover;background-position:center"':(bk?' style="background:'+bk.hero+',#2E3032"':''))+'><div class="gridbg"></div><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Home</a> / <a href="#/buy">Businesses for sale</a> / '+esc(l.industry)+'</nav><span class="lbadge">'+ico('lock')+'Confidential</span><span class="eyebrow">'+esc(l.industry)+' &nbsp;|&nbsp; '+esc(l.region)+'</span><h1>'+esc(l.title)+'</h1><p class="sub">'+esc(l.tagline)+'</p>'+
-  '<div class="hactions">'+(gated('nda')?(isPend()?'<button class="btn btn-gold" data-toast="Opens Acquire, your buyer dashboard">Access pending: open Acquire</button>':'<button class="btn btn-gold" data-act="nda">Sign NDA to unlock details</button>'):(gated('exclusive')?'<button class="btn btn-gold" data-act="exclusive">Request exclusive access</button>':'<button class="btn btn-gold" data-act="ioi">Submit an IOI</button>'))+'<button class="btn btn-ghost" data-jump="lst-overview">Explore The Opportunity</button></div>'+
-  '<div class="hstats">'+hs.map(function(s){ return '<div><b'+cAttr(s[3])+'>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span>'+(s[2]?'<small>'+esc(s[2])+'</small>':'')+'</div>'; }).join('')+'</div></div></div>';
- // sticky section nav
- h+='<nav class="lnav" aria-label="Listing sections"><div class="wrap"><div class="lnav-l">'+toc.map(function(t){ return '<a href="#lst-'+t[0]+'" data-jump="lst-'+t[0]+'" data-spy="lst-'+t[0]+'">'+(gated(t[3])?'<span class="lnk">'+ico('lock')+'</span>':'')+t[4]+'</a>'; }).join('')+'</div>'+(mainAct[0]?'<button class="btn btn-gold btn-sm" data-act="'+mainAct[0]+'">'+mainAct[1]+'</button>':'<span class="lnav-p">'+mainAct[1]+'</span>')+'</div></nav>';
+ var toc=[['overview','building','Company Overview','public'],['facts','doc','Fact Sheet','public']];
+ if(l.video)toc.push(['video','video','Company Video','public']);
+ if(l.services)toc.push(['services','box','Products and Services','public']);
+ if(l.invest)toc.push(['highlights','star','Investment Highlights','public']);
+ toc.push(['financials','bars','Financial Snapshot','nda'],['customers','users','Customers and Contracts','nda'],['market','star','Market Position','nda'],['swot','grid4','SWOT Analysis','nda'],['growth','trend','Growth Plan','nda'],['dataroom','sheet','Data Room','exclusive'],['transition','flag','Acquisition and Transition','public']);
+ // hero
+ h+='<div class="l-hero'+(bk?' bkh':'')+'"'+(LIMG[l.slug]?' style="background-image:'+(bk?bk.hero:'linear-gradient(100deg,rgba(15,28,48,.92) 0%,rgba(15,28,48,.72) 45%,rgba(15,28,48,.35) 100%)')+',url('+LIMG[l.slug]+');background-size:cover;background-position:center"':(bk?' style="background:'+bk.hero+',#6E4E0A"':''))+'><div class="gridbg"></div><div class="wrap"><span class="eyebrow">'+esc(l.industry)+' &nbsp;|&nbsp; '+esc(l.region)+'</span><h1>'+esc(l.title)+'</h1><p class="sub">'+esc(l.tagline)+'</p>'+
+  '<div class="hactions">'+(gated('nda')?(isPend()?'<button class="btn btn-gold" data-toast="Opens Acquire, your buyer dashboard">Access pending: open Acquire</button>':'<button class="btn btn-gold" data-act="nda">Sign NDA to unlock details</button>'):(gated('exclusive')?'<button class="btn btn-gold" data-act="exclusive">Request exclusive access</button>':'<button class="btn btn-gold" data-act="ioi">Submit an IOI</button>'))+'<button class="btn btn-ghost" data-act="inquire">Inquire about purchase</button></div></div></div>';
  // table of contents
- h+='<div class="wrap toc"><h2 class="stitle">Table of Contents</h2><div class="toc-grid">'+toc.filter(function(t){return t[0]!=='contact';}).map(function(t){
+ h+='<div class="wrap toc"><h2 class="stitle">Table of Contents</h2><div class="toc-grid">'+toc.map(function(t){
    var locked=gated(t[3]); return '<a class="toc-item" href="#lst-'+t[0]+'" data-jump="lst-'+t[0]+'"><span class="toc-ico">'+ico(t[1])+(locked?'<span class="lk" role="button" tabindex="0" data-act="'+((t[3]==='nda'||level==='public')?'nda':'exclusive')+'" title="'+((t[3]==='nda'||level==='public')?'Sign the NDA to unlock':'Request exclusive access to unlock')+'" aria-label="Locked. '+((t[3]==='nda'||level==='public')?'Sign the NDA to unlock':'Request exclusive access to unlock')+'">'+ico('lock')+'</span>':'')+'</span><span class="t">'+t[2]+'</span></a>';
   }).join('')+'</div></div>';
- // overview + end-market segments
+ // overview + where the work comes from
  h+='<div class="sec" id="lst-overview" style="padding-top:12px;"><div class="wrap narrow center"><span class="eyebrow">Company overview</span><h2 class="stitle">'+esc(l.headline||l.title)+'</h2><div class="grule"></div></div><div class="wrap narrow" style="margin-top:30px;">'+l.overview.map(function(p){return '<p class="lead just">'+esc(p)+'</p>';}).join('')+
   (l.quote?'<figure class="pull"><p>'+esc(l.quote.text)+'</p><cite>'+esc(l.quote.who)+'</cite></figure>':'')+'</div>';
  if(l.segments){
-  h+='<div class="wrap"><p class="segh">Where the work comes from</p><div class="segs">'+l.segments.map(function(s){
-    return '<div class="segc"><h3>'+esc(s[0])+'</h3><div class="segn"><b data-count-to="'+s[1]+'" data-suffix="%">0%</b><span>Share of revenue</span></div><div class="segbar"><i data-bar="'+s[1]+'"></i></div><ul>'+s[2].map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div>';
-   }).join('')+(l.segAlt?'<div class="segc alt"><h3>'+esc(l.segAlt[0])+'</h3><div class="segn"><b class="w">'+esc(l.segAlt[1])+'</b><span>'+esc(l.segAlt[2])+'</span></div><ul>'+l.segAlt[3].map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div>':'')+'</div></div>';
+  h+='<div class="wrap"><h3 class="h4x center" style="margin-top:72px;">Where The Work Comes From</h3><div class="segs">'+l.segments.map(function(s){
+    return '<div class="segc"><div class="segn" data-count-to="'+s[1]+'" data-suffix="%">0%</div><p class="lbl2">Share of revenue</p><h4>'+esc(s[0])+'</h4><ul>'+s[2].map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div>';
+   }).join('')+(l.segAlt?'<div class="segc"><div class="segn w">'+esc(l.segAlt[1])+'</div><p class="lbl2">'+esc(l.segAlt[2])+'</p><h4>'+esc(l.segAlt[0])+'</h4><ul>'+l.segAlt[3].map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div>':'')+'</div></div>';
  }
  h+='</div>';
- // fact band (figures not already in the hero)
- var facts=[['Industry',esc(l.industry.split(' & ')[0]),1],['Region',esc(l.region),1],['Years in operation',yrs,0,'data-count-to="'+yrs+'"'],['Avg. annual growth',(l.growth||0)+'%',0,'data-count-to="'+(l.growth||0)+'" data-suffix="%"']].concat((l.facts||[]).map(function(f){return [esc(f[0]),esc(f[1]),1];}));
+ // fact band
+ var facts=[['Industry',esc(l.industry.split(' & ')[0]),1],['Region',esc(l.region),1],['Founded',l.founded,0,'data-count-to="'+l.founded+'" data-count-from="'+(l.founded-15)+'"'],['Years in operation',yrs,0,'data-count-to="'+yrs+'"'],['Employees',l.emp,0,'data-count-to="'+l.emp+'"'],['TTM revenue','$'+l.rev+'M',0,'data-count-to="'+l.rev+'" data-decimals="1" data-prefix="$" data-suffix="M"'],['EBITDA','$'+l.ebitda+'M',0,'data-count-to="'+l.ebitda+'" data-decimals="1" data-prefix="$" data-suffix="M"'],['Asking price','$'+l.price+'M',0,'data-count-to="'+l.price+'" data-decimals="1" data-prefix="$" data-suffix="M"']].concat((l.facts||[]).map(function(f){return [esc(f[0]),esc(f[1]),1];}));
  h+='<div class="factband" id="lst-facts"><div class="wrap"><div class="fgrid">'+facts.map(function(f){
    return '<div class="fact"><div class="fv"'+(f[2]?' style="font-size:19px;"':'')+(f[3]?' '+f[3]:'')+'>'+f[1]+'</div><div class="fl">'+f[0]+'</div></div>';
   }).join('')+'</div></div></div>';
- // deal at a glance + confidentiality
- h+='<div class="sec tight2" style="padding-top:40px"><div class="wrap"><div class="dealbox"><div class="dkv">'+
+ // deal at a glance
+ h+='<div class="sec tight2"><div class="wrap"><div class="kvt">'+
   [['Status',l.status||'Available for acquisition'],['Listing',l.price<2?'Main Street':'Exio Marketplace'],['Process','NDA, then the full information package'],['Listed by',bk?bk.name:'Exio'],['Updated',l.asOf||'December 2026']].map(function(r){return '<div><span>'+r[0]+'</span><b>'+esc(r[1])+'</b></div>';}).join('')+
-  '</div><div class="dnote">'+ico('shield')+'<h3>Offered on a no-name basis</h3><p>The company\'s name, ownership, and customer list stay private until an NDA is in place. Please do not contact the company, its owner, employees, customers, or suppliers. Every question goes through '+(bk?esc(bk.name):'the listing advisor')+'.</p></div></div></div></div>';
+  '</div><p class="cnote">Offered on a no-name basis. Please do not contact the company, its owner, employees, customers, or suppliers. Every question goes through '+(bk?esc(bk.name):'the listing advisor')+'.</p></div></div>';
  // video
  if(l.video){
   var ch=l.chapters||[[0,'Introduction'],[60,'The business today'],[150,'What makes it work'],[240,'The opportunity ahead']], dur=l.duration||300;
-  h+='<div class="sec" id="lst-video"><div class="wrap">'+shead('Company video','Meet the owner')+'<div class="player" data-dur="'+dur+'">'+
+  h+='<div class="sec" id="lst-video" style="padding-top:20px;"><div class="wrap">'+shead('Company video','Meet the owner')+'<div class="player" data-dur="'+dur+'">'+
    '<div class="pscreen"><div class="gridbg"></div><button class="pplay" aria-label="Play video" data-play>'+ico('play')+'</button><div class="pnow"><div class="vlabel">Now showing</div><div class="vtitle" data-chtitle>'+esc(ch[0][1])+'</div></div></div>'+
    '<div class="pbar"><div class="ptrack" data-track><div class="pfill" data-fill></div>'+ch.map(function(c,i){return i?'<button class="pmark" style="left:'+(c[0]/dur*100)+'%" data-seek="'+c[0]+'" aria-label="Jump to '+esc(c[1])+'"></button>':'';}).join('')+'</div>'+
    '<div class="pmeta"><span data-time>0:00</span><span>'+fmtT(dur)+'</span></div>'+
@@ -3080,45 +3008,42 @@ function buildListing(l){
  }
  // products and services (public)
  if(l.services){
-  h+='<div class="sec gray" id="lst-services"><div class="wrap">'+hd(l,'services','What the company does','Products and Services')+'<div class="svx">'+l.services.map(function(s,i){
-    return '<button type="button" class="svc2'+(i?'':' on')+'" data-svc="'+i+'" aria-expanded="'+(i?'false':'true')+'" aria-controls="svcD"><span class="sn">0'+(i+1)+'</span><b>'+esc(s[0])+'</b><small>'+esc(s[1])+'</small><span class="od">'+(i?'Open detail':'Showing detail')+'</span></button>';
-   }).join('')+'</div><div class="svcd" id="svcD" role="region" aria-live="polite"></div>'+
+  h+='<div class="sec" id="lst-services"><div class="wrap">'+sh('What the company does','Products and Services')+'<div class="svx">'+l.services.map(function(s,i){
+    return '<div class="svc3"><span class="sn">0'+(i+1)+'</span><h3 class="h4x">'+esc(s[0])+'</h3><p class="small">'+esc(s[1])+'</p><details class="rm"><summary>Read More</summary>'+s[2].map(function(p){return '<p class="small">'+esc(p)+'</p>';}).join('')+'<div class="mst">'+s[3].map(function(x){return '<div><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>';}).join('')+'</div></details></div>';
+   }).join('')+'</div>'+
    (l.donuts?'<div class="dgrid">'+l.donuts.map(donut).join('')+'</div>':'')+'</div></div>';
  }
  // investment highlights (public)
  if(l.invest){
-  h+='<div class="sec" id="lst-highlights"><div class="wrap">'+hd(l,'highlights','Investment highlights','Investment Highlights')+'<div class="ihl">'+l.invest.map(function(c,i){
-    return '<details class="ih"'+(i?'':' open')+'><summary><span class="ihn">'+('0'+(i+1)).slice(-2)+'</span><span class="iht"><b>'+esc(c[0])+'</b><small>'+esc(c[1])+'</small></span><span class="tg" aria-hidden="true"></span></summary><div class="ihb"><div class="ihp">'+c[2].map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+'</div><div class="ihs">'+c[3].map(function(s){return '<div><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>';}).join('')+'</div></div></details>';
+  h+='<div class="sec gray" id="lst-highlights"><div class="wrap">'+sh('Why it stands out','Investment Highlights')+'<div class="ihl">'+l.invest.map(function(c,i){
+    return '<details class="ih"'+(i?'':' open')+'><summary><span class="ihn">'+('0'+(i+1)).slice(-2)+'</span><span class="iht"><b>'+esc(c[0])+'</b><small>'+esc(c[1])+'</small></span><span class="tg" aria-hidden="true"></span></summary><div class="ihb"><div>'+c[2].map(function(p){return '<p class="small">'+esc(p)+'</p>';}).join('')+'</div><div class="mst four">'+c[3].map(function(s){return '<div><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>';}).join('')+'</div></div></details>';
    }).join('')+'</div></div></div>';
  }
  // private sections
  if(gated('nda')){
-  h+='<div class="sec gray" id="lst-financials"><div class="wrap">'+shead('Private','Financials, customers, and market')+lockCard('nda','Sign the NDA to continue','Create your free buyer dashboard in Acquire and sign the NDA to request the financial snapshot, earnings bridge, customer mix, market position, SWOT analysis, and growth plan.')+'</div></div>';
+  h+='<div class="sec" id="lst-financials"><div class="wrap">'+shead('Private','Financials, customers, and market')+lockCard('nda','Sign the NDA to continue','Create your free buyer dashboard in Acquire and sign the NDA to request the financial snapshot, earnings bridge, customer mix, market position, SWOT analysis, and growth plan.')+'</div></div>';
   ['customers','market','swot','growth'].forEach(function(id){ h+='<span id="lst-'+id+'"></span>'; });
  } else if(!full){
-  h+='<div class="sec gray" id="lst-financials"><div class="wrap">'+shead('Private','Financials, customers, and market')+'<div class="lockcard"><div class="lic">'+ico('doc')+'</div><h3>Private details for this listing</h3><p>In the full build, this listing\'s private sections load here. Open the precision machining listing to preview every section.</p><a class="btn btn-navy" href="#/listing/precision-cnc-machining">Open the full sample</a></div></div></div>';
+  h+='<div class="sec" id="lst-financials"><div class="wrap">'+shead('Private','Financials, customers, and market')+'<div class="lockcard"><div class="lic">'+ico('doc')+'</div><h3>Private details for this listing</h3><p>In the full build, this listing\'s private sections load here. Open the precision machining listing to preview every section.</p><a class="btn btn-navy" href="#/listing/precision-cnc-machining">Open the full sample</a></div></div></div>';
   ['customers','market','swot','growth'].forEach(function(id){ h+='<span id="lst-'+id+'"></span>'; });
  } else {
   var mx=Math.max.apply(null,l.fin.map(function(f){return f[1];}));
-  h+='<div class="sec gray" id="lst-financials"><div class="wrap">'+hd(l,'fin','Financial highlights','Financial Snapshot');
-  if(l.kpis){
-   h+='<div class="kq4">'+l.kpis.map(function(k){ return '<div class="kq'+(k[3]?' kdk':'')+'"><b'+cAttr(k[4])+'>'+esc(k[0])+'</b><span>'+esc(k[1])+'</span><small>'+esc(k[2])+'</small></div>'; }).join('')+'</div>';
-  } else {
-   h+='<div class="kpis"><div class="kpi"><div class="num" data-count-to="'+l.rev+'" data-decimals="1" data-prefix="$" data-suffix="M">$0M</div><div class="lbl">TTM revenue</div></div><div class="kpi"><div class="num" data-count-to="'+l.ebitda+'" data-decimals="1" data-prefix="$" data-suffix="M">$0M</div><div class="lbl">Adjusted EBITDA</div></div><div class="kpi"><div class="num" data-count-to="'+l.margin+'" data-decimals="1" data-suffix="%">0%</div><div class="lbl">EBITDA margin</div></div></div>';
-  }
-  h+='<div class="rtrend"><h4>Annual revenue</h4><div class="rcols">'+l.fin.map(function(f,i){ var g=i?((f[1]/l.fin[i-1][1]-1)*100):null;
-    return '<div class="rc"><div class="rplot" style="--h:'+(f[1]/mx*100).toFixed(1)+'%"><span class="rcv">$'+f[1].toFixed(1)+'M</span><i></i></div><span class="ry">'+f[0]+'</span>'+(g!=null?'<span class="rg">+'+g.toFixed(1)+'%</span>':'<span class="rg muted">Base year</span>')+'</div>'; }).join('')+'</div></div>';
+  h+='<div class="sec" id="lst-financials"><div class="wrap">'+shead('By the numbers','Financial Snapshot');
+  var kp=l.kpis||[['','TTM revenue','',0,{to:l.rev,d:1,pre:'$',suf:'M'}],['','Adjusted EBITDA','',0,{to:l.ebitda,d:1,pre:'$',suf:'M'}],['','EBITDA margin','',0,{to:l.margin,d:1,suf:'%'}]];
+  h+='<div class="kpis k'+kp.length+'">'+kp.map(function(k){ var o=k[4]; return '<div class="kpi"><div class="num" data-count-to="'+o.to+'"'+(o.d?' data-decimals="'+o.d+'"':'')+(o.pre?' data-prefix="'+o.pre+'"':'')+(o.suf?' data-suffix="'+o.suf+'"':'')+'>'+(o.pre||'')+'0'+(o.suf||'')+'</div><div class="lbl">'+esc(k[1])+'</div>'+(k[2]?'<div class="kx">'+esc(k[2])+'</div>':'')+'</div>'; }).join('')+'</div>';
+  h+='<div class="rtrend"><h3 class="h4x center">Annual Revenue</h3><div class="rcols">'+l.fin.map(function(f,i){ var g=i?((f[1]/l.fin[i-1][1]-1)*100):null;
+    return '<div class="rc"><div class="rplot" style="--h:'+(f[1]/mx*100).toFixed(1)+'%"><span class="rcv">$'+f[1].toFixed(1)+'M</span><i></i></div><span class="ry">'+f[0]+'</span><span class="rg">'+(g!=null?'+'+g.toFixed(1)+'%':'Base year')+'</span></div>'; }).join('')+'</div></div>';
   if(l.bridge)h+='<div class="epanel" id="earnBox">'+earnHTML(l)+'</div>';
   h+='</div></div>';
-  h+='<div class="sec" id="lst-customers"><div class="wrap">'+shead('Who they serve','Customers and Contracts')+
+  h+='<div class="sec gray" id="lst-customers"><div class="wrap">'+shead('Who they serve','Customers and Contracts')+
    '<div class="kpis"><div class="kpi"><div class="num" data-count-to="'+l.cust.anchors+'">0</div><div class="lbl">OEM anchor customers</div></div><div class="kpi"><div class="num" data-count-to="'+l.cust.largest+'" data-suffix="%">0%</div><div class="lbl">Largest single customer</div></div><div class="kpi"><div class="num" data-count-to="'+l.cust.tenure+'" data-suffix="+ yrs">0</div><div class="lbl">Avg. relationship</div></div></div>'+
    '<div class="splitbar"><div class="split-track"><div class="split-seg" style="background:var(--navy)" data-bar="'+(100-l.cust.largest)+'">All other customers, '+(100-l.cust.largest)+'%</div><div class="split-seg" style="background:var(--gold);color:#12233c" data-bar="'+l.cust.largest+'">'+l.cust.largest+'%</div></div><div class="split-legend"><span>Diversified base</span><span>Largest customer</span></div></div></div></div>';
-  h+='<div class="sec gray" id="lst-market"><div class="wrap narrow">'+shead('Why it wins','Market Position')+l.market.map(function(p){return '<p class="lead just">'+esc(p)+'</p>';}).join('')+'</div></div>';
-  h+='<div class="sec" id="lst-swot"><div class="wrap">'+shead('At a glance','SWOT Analysis')+'<div class="swot">'+[['s','Strengths'],['w','Weaknesses'],['o','Opportunities'],['t','Threats']].map(function(k){return '<div class="swot-card '+k[0]+'"><h3><span class="dot"></span>'+k[1]+'</h3><ul>'+l.swot[k[0]].map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div>';}).join('')+'</div></div></div>';
-  h+='<div class="sec gray" id="lst-growth"><div class="wrap">'+shead('Room to run','Growth Plan')+'<div class="feat">'+l.growthPlan.map(function(g){return '<div class="fcard"><span class="ic">'+ico('trend')+'</span><h3>'+esc(g[0])+'</h3><p>'+esc(g[1])+'</p></div>';}).join('')+'</div></div></div>';
+  h+='<div class="sec" id="lst-market"><div class="wrap narrow">'+shead('Why it wins','Market Position')+l.market.map(function(p){return '<p class="lead just">'+esc(p)+'</p>';}).join('')+'</div></div>';
+  h+='<div class="sec gray" id="lst-swot"><div class="wrap">'+shead('At a glance','SWOT Analysis')+'<div class="swot">'+[['s','Strengths'],['w','Weaknesses'],['o','Opportunities'],['t','Threats']].map(function(k){return '<div class="swot-card '+k[0]+'"><h3><span class="dot"></span>'+k[1]+'</h3><ul>'+l.swot[k[0]].map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div>';}).join('')+'</div></div></div>';
+  h+='<div class="sec" id="lst-growth"><div class="wrap">'+shead('Room to run','Growth Plan')+'<div class="feat">'+l.growthPlan.map(function(g){return '<div class="fcard"><span class="ic">'+ico('trend')+'</span><h3>'+esc(g[0])+'</h3><p>'+esc(g[1])+'</p></div>';}).join('')+'</div></div></div>';
  }
  // data room
- h+='<div class="sec" id="lst-dataroom"><div class="wrap">'+shead('For approved buyers','Data Room');
+ h+='<div class="sec gray" id="lst-dataroom"><div class="wrap">'+shead('For approved buyers','Data Room');
  if(gated('exclusive')){
   h+=lockCard('exclusive','Exclusive access required','The listing advisor reviews each request. Approved buyers can open the CIM, three years of financial statements, and the equipment list.');
  } else {
@@ -3128,62 +3053,40 @@ function buildListing(l){
  h+='</div></div>';
  // acquisition and transition (always the last narrative section)
  var tr=l.transition||['The owner is open to a transition period that fits the buyer\'s plans.','A new owner will have the opportunity to build on a business with a steady customer base and an experienced team already in place.'];
- h+='<div class="sec gray" id="lst-transition"><div class="wrap narrow">'+hd(l,'tx','Acquisition and transition','What Happens After The Sale')+tr.map(function(p){return '<p class="lead just">'+esc(p)+'</p>';}).join('')+'</div>'+
-  ((l.tx||l.fit)?'<div class="wrap"><div class="txg">'+(l.tx||[]).map(function(t,i){return '<div class="txc'+(i===3?' kdk':'')+'"><h3>'+esc(t[0])+'</h3><p>'+esc(t[1])+'</p></div>';}).join('')+
-   (l.fit?'<div class="txc fitc"><h3>Who this business suits</h3><ul>'+l.fit.map(function(f){return '<li>'+esc(f)+'</li>';}).join('')+'</ul></div>':'')+'</div></div>':'')+'</div>';
+ h+='<div class="sec" id="lst-transition"><div class="wrap narrow">'+shead('Acquisition and transition','What happens after the sale')+tr.map(function(p){return '<p class="lead just">'+esc(p)+'</p>';}).join('')+'</div>'+
+  (l.tx?'<div class="wrap"><div class="txg">'+l.tx.map(function(t){return '<div class="txc"><h3 class="h4x">'+esc(t[0])+'</h3><p class="small">'+esc(t[1])+'</p></div>';}).join('')+
+   (l.fit?'<div class="txc"><h3 class="h4x">Who This Business Suits</h3><ul class="fitl">'+l.fit.map(function(f){return '<li>'+esc(f)+'</li>';}).join('')+'</ul></div>':'')+'</div></div>':'')+'</div>';
  // next steps + advisor
- h+='<div class="sec tight" id="lst-contact"><div class="wrap"><div class="shead" style="margin-bottom:28px;"><span class="eyebrow">Next steps</span><h2 class="stitle">Interested in this business?</h2><div class="grule"></div></div><div class="actionbar">'+
+ h+='<div class="sec gray tight" id="lst-contact"><div class="wrap"><div class="shead" style="margin-bottom:28px;"><span class="eyebrow">Next steps</span><h2 class="stitle">Interested in this business?</h2><div class="grule"></div></div><div class="actionbar">'+
   (gated('exclusive')
    ? '<button class="abtn hl" data-act="'+(gated('nda')?'nda':'exclusive')+'">'+ico(gated('nda')?'pen':'unlock')+'<span class="at">'+(gated('nda')?'Sign the NDA':'Request exclusive access')+'</span><span class="ad">'+(gated('nda')?'Unlock the private sections of this listing.':'Open the data room once the advisor approves.')+'</span></button>'
    : '<button class="abtn hl" data-act="ioi">'+ico('send')+'<span class="at">Submit an IOI</span><span class="ad">Start from a template or the seller\'s pre-approved IOI.</span></button>')+
   '<button class="abtn" data-act="call">'+ico('cal')+'<span class="at">Schedule a call with the M&amp;A advisor</span><span class="ad">Book time directly on the advisor\'s calendar.</span></button>'+
   '<button class="abtn" data-act="inquire">'+ico('mail')+'<span class="at">Inquire about purchase</span><span class="ad">Goes straight to the listing advisor.</span></button></div>'+
-  '<div class="advx"><div class="advx-l"><span class="eyebrow">Talk to the advisor</span><h3>'+(gated('nda')?'Sign the NDA to receive the full package':(gated('exclusive')?'Request access to open the data room':'Your access is complete'))+'</h3><p>The confidential information memorandum, the recast financial workbook, and the equipment list are released once the NDA is signed and the advisor approves access.</p><div class="advx-b">'+
-   (gated('nda')?'<button class="btn btn-gold" data-act="nda">Sign The NDA</button>':(gated('exclusive')?'<button class="btn btn-gold" data-act="exclusive">Request Exclusive Access</button>':'<button class="btn btn-gold" data-act="ioi">Submit An IOI</button>'))+'<button class="btn btn-ghost" data-act="profile">Submit Buyer Profile</button></div></div>'+
-   '<div class="advx-r"><div class="advx-logo"><img src="'+(bk&&bk.logo?bk.logo:EXIO_LOGO)+'" alt="'+esc(bk?bk.name:'Exio')+' logo"></div>'+
-   '<dl><dt>Advisor</dt><dd><b>'+esc(adv.name)+'</b>'+(adv.creds?'<small>'+esc(adv.creds)+'</small>':'')+'</dd>'+
-   '<dt>Email</dt><dd>'+(adv.email?'<a href="mailto:'+esc(adv.email)+'?subject='+encodeURIComponent(l.title)+'">'+esc(adv.email)+'</a>':'[Advisor email]')+'</dd>'+
-   '<dt>Telephone</dt><dd>'+(adv.phone?'<a href="tel:'+esc(adv.phone.replace(/[^0-9+]/g,''))+'">'+esc(adv.phone)+'</a>':'[Advisor phone]')+'</dd>'+
-   '<dt>Website</dt><dd>'+((bk?bk.web:adv.web)?'<a href="https://'+esc(bk?bk.web:adv.web)+'" target="_blank" rel="noopener">View</a>':'[Brokerage website]')+'</dd></dl></div></div>'+
-  '<p class="ldisc"><b class="dh">Disclaimer</b>For discussion only. This summary is not an offer to sell or a solicitation of an offer to buy. Amounts are rounded. Financial information is provided by company management, is unaudited, and will be confirmed in due diligence. Please do not contact the company, its owner, employees, customers, or suppliers. All inquiries go through '+(bk?esc(bk.name):'Exio')+'.<b>'+esc(l.title)+' &nbsp;·&nbsp; Confidential &nbsp;·&nbsp; Not for distribution &nbsp;·&nbsp; '+esc(l.asOf||'December 2026')+'</b></p></div></div>';
+  '<div class="advx"><div class="advx-who"><img class="advx-logo" src="'+(bk&&bk.logo?bk.logo:EXIO_LOGO)+'" alt="'+esc(bk?bk.name:'Exio')+' logo"><div><p class="lbl2">Listing advisor</p><b>'+esc(adv.name)+'</b><span>'+esc(adv.title)+(adv.creds?' · '+esc(adv.creds):'')+'</span></div></div>'+
+   '<dl class="advx-ct"><div><dt>Email</dt><dd>'+(adv.email?'<a href="mailto:'+esc(adv.email)+'?subject='+encodeURIComponent(l.title)+'">'+esc(adv.email)+'</a>':'[Advisor email]')+'</dd></div><div><dt>Telephone</dt><dd>'+(adv.phone?'<a href="tel:'+esc(adv.phone.replace(/[^0-9+]/g,''))+'">'+esc(adv.phone)+'</a>':'[Advisor phone]')+'</dd></div><div><dt>Website</dt><dd>'+((bk?bk.web:adv.web)?'<a href="https://'+esc(bk?bk.web:adv.web)+'" target="_blank" rel="noopener">View</a>':'[Brokerage website]')+'</dd></div></dl>'+
+   '<button class="btn btn-navyline" data-act="profile">Submit Buyer Profile</button></div>'+
+  '<p class="ldisc">For discussion only. This summary is not an offer to sell or a solicitation of an offer to buy. Amounts are rounded. Financial information is provided by company management, is unaudited, and will be confirmed in due diligence. Please do not contact the company, its owner, employees, customers, or suppliers. All inquiries go through '+(bk?esc(bk.name):'Exio')+'.<br><span>'+esc(l.title)+' &nbsp;·&nbsp; Confidential &nbsp;·&nbsp; '+esc(l.asOf||'December 2026')+'</span></p></div></div>';
  return h;
 }
 
-function showSvc(l,i){
- var s=l.services[i]; if(!s||!$('#svcD'))return;
- $$('.svc2').forEach(function(b,j){ var on=j===i; b.classList.toggle('on',on); b.setAttribute('aria-expanded',on?'true':'false'); b.querySelector('.od').textContent=on?'Showing detail':'Open detail'; });
- var d=$('#svcD'); d.classList.remove('in'); void d.offsetWidth;
- d.innerHTML='<div class="svcd-t"><span class="sn">0'+(i+1)+'</span><h3>'+esc(s[0])+'</h3></div><div class="svcd-b"><div>'+s[2].map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+'</div><div class="svcd-s">'+s[3].map(function(x){return '<div><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>';}).join('')+'</div></div>';
- d.classList.add('in');
-}
 function wireTeaser(l){
  var root=$('#lstRoot');
- if(l.services)showSvc(l,0);
- $$('.svc2',root).forEach(function(b){ b.addEventListener('click',function(){ showSvc(l,+b.getAttribute('data-svc')); }); });
- // donuts: draw on view, legend hover focuses a segment
  if(animIO)animIO.disconnect();
  var fire=function(el){ el.classList.add('on'); $$('.dn-s',el).forEach(function(c){ c.setAttribute('stroke-dasharray',c.getAttribute('data-da')); }); };
  animIO='IntersectionObserver' in window&&!reduce?new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting){ fire(x.target); animIO.unobserve(x.target); } }); },{threshold:.3}):null;
- $$('.dcard,.rtrend,.segs,.kq4',root).forEach(function(el){ if(animIO)animIO.observe(el); else fire(el); });
+ $$('.dcard,.rtrend',root).forEach(function(el){ if(animIO)animIO.observe(el); else fire(el); });
  $$('.dcard',root).forEach(function(card){
   var segs=$$('.dn-s',card), c=card.querySelector('.dn-c'), items=$$('.dleg li',card);
   var focus=function(i){ segs.forEach(function(s,j){ s.classList.toggle('dim',i!=null&&j!==i); }); items.forEach(function(li,j){ li.classList.toggle('dim',i!=null&&j!==i); }); var li=items[i==null?0:i]; c.querySelector('b').textContent=li.querySelector('b').textContent; c.querySelector('span').textContent=li.childNodes[1].textContent; };
   items.concat(segs).forEach(function(el){ var i=+el.getAttribute('data-i'); el.addEventListener('mouseenter',function(){focus(i);}); el.addEventListener('focus',function(){focus(i);}); el.addEventListener('mouseleave',function(){focus(null);}); el.addEventListener('blur',function(){focus(null);}); });
  });
- // one highlight open at a time
  $$('details.ih',root).forEach(function(d){ d.addEventListener('toggle',function(){ if(d.open)$$('details.ih',root).forEach(function(o){ if(o!==d)o.open=false; }); }); });
- // earnings panel
+ $$('details.rm',root).forEach(function(d){ d.addEventListener('toggle',function(){ d.querySelector('summary').textContent=d.open?'Read Less':'Read More'; }); });
  if($('#wf')){
   paintWf(l,true);
   var wfIO='IntersectionObserver' in window&&!reduce?new IntersectionObserver(function(en){ if(en[0].isIntersecting){ paintWf(l); wfIO.disconnect(); } },{threshold:.3}):null;
   if(wfIO)wfIO.observe($('#wf')); else paintWf(l);
- }
- // sticky nav scrollspy
- if(spyIO)spyIO.disconnect();
- var links=$$('.lnav [data-spy]',root);
- if('IntersectionObserver' in window){
-  spyIO=new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting){ links.forEach(function(a){ var on=a.getAttribute('data-spy')===x.target.id; a.classList.toggle('on',on); if(on&&a.parentNode.scrollTo){ a.parentNode.scrollTo({left:a.offsetLeft-40,behavior:'smooth'}); } }); } }); },{rootMargin:'-45% 0px -50% 0px'});
-  links.forEach(function(a){ var t=document.getElementById(a.getAttribute('data-spy')); if(t)spyIO.observe(t); });
  }
 }
 document.addEventListener('click',function(e){
@@ -3192,12 +3095,19 @@ document.addEventListener('click',function(e){
   $$('[data-earn]').forEach(function(b){ var q=b.getAttribute('data-earn').split(':'); b.setAttribute('aria-pressed', q[0]==='basis'?String(earn.basis===q[1]):String(earn.re===(q[1]==='1'))); });
   paintWf(current); return; }
  var o=e.target.closest('#btOpen');
- if(o&&current){ earn.open=!earn.open; o.setAttribute('aria-expanded',String(earn.open)); o.textContent=(earn.open?'Close':'Open')+' the adjustment bridge and basis of presentation'; $('#bWrap').hidden=!earn.open; if(earn.open)$('#bWrap').innerHTML=bridgeHTML(current); }
+ if(o&&current){ earn.open=!earn.open; o.setAttribute('aria-expanded',String(earn.open)); o.textContent=(earn.open?'Hide':'View')+' The Adjustment Bridge'; $('#bWrap').hidden=!earn.open; if(earn.open)$('#bWrap').innerHTML=bridgeHTML(current); }
 });
+/* Brokerage takes over the site header on its own listings; Exio's header returns everywhere else. */
+function setBrandHeader(b){
+ document.body.classList.toggle('bk-mode',!!b);
+ var hb=$('#hdrBk'); if(!hb)return;
+ if(b){ hb.querySelector('img').src=b.logo||''; hb.querySelector('img').alt=b.name+' logo'; hb.style.setProperty('--bkg',b.c.gold); hb.style.setProperty('--bkgt',b.c.goldText); }
+}
 function applyBrand(l){
- var r=$('#lstRoot'), b=brokerOf(l), map={navy:'--navy',deep:'--navy-deep',ink:'--navy-ink',gold:'--gold',goldText:'--gold-text',goldSoft:'--gold-soft',accent:'--accent',bk2:'--bk2'};
+ var r=$('#lstRoot'), b=brokerOf(l), map={navy:'--navy',deep:'--navy-deep',gold:'--gold',goldText:'--gold-text',goldSoft:'--gold-soft',accent:'--accent',bk2:'--bk2',band:'--navy-band',band2:'--band2'};
  Object.keys(map).forEach(function(k){ r.style.removeProperty(map[k]); if(b&&b.c[k])r.style.setProperty(map[k],b.c[k]); });
  r.classList.toggle('branded',!!b);
+ setBrandHeader(b);
  var a=advOf(l); if($('#callAdvN')){ $('#callAdvN').textContent=a.name; $('#callAdvM').textContent=a.title; $('#callMail').setAttribute('href','mailto:'+(a.email||'info@goexio.com')+'?subject='+encodeURIComponent('Question about '+l.title)); }
  if($('#pfFor'))$('#pfFor').textContent='For '+l.title+'. Your profile goes to '+(b?b.name:'the listing advisor')+' and is saved in Acquire, your buyer dashboard.';
 }
@@ -3748,7 +3658,7 @@ function toast(m){ var t=$('#toast'); t.textContent=m; t.classList.add('show'); 
 var CUR=null;
 function route(path){
  if(typeof path!=='string') path=location.hash;
- CUR=path;
+ CUR=path; document.body.classList.remove('bk-mode');
  var raw=path.replace(/^#/,'')||'/';
  var anchor=null, hashIdx=raw.indexOf('#',1); if(hashIdx>0){ anchor=raw.slice(hashIdx+1); raw=raw.slice(0,hashIdx); }
  var qs='', qi=raw.indexOf('?'); if(qi>=0){ qs=raw.slice(qi+1); raw=raw.slice(0,qi); }
