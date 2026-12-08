@@ -827,6 +827,32 @@ body.authed .hdr .hlogin, body.authed .hdr-bk .bk-cta .o{ display:none; }
 .lst .factband .fl{ font-family:'Raleway',sans-serif; font-weight:600; font-size:11px; letter-spacing:1.8px; line-height:1.4; margin:0 0 10px; opacity:.85; }
 .lst .factband .fv{ font-family:'Raleway',sans-serif; font-weight:400; font-size:18px; line-height:1.45; letter-spacing:0; }
 @media (max-width:860px){ .lst .factband .fl{ font-size:10.5px; } .lst .factband .fv{ font-size:16px; } }
+/* tx15: NDA opens as a discreet panel docked bottom-right (page stays usable), with a Show Full-Screen option */
+#dlgNda .nda-bar{ display:flex; justify-content:flex-end; align-items:center; gap:12px; padding:12px 16px 0; }
+#dlgNda .nda-fs{ background:none; border:0; color:var(--accent); font:500 13px 'Open Sans',sans-serif; cursor:pointer; padding:6px 2px; text-transform:none; }
+#dlgNda .nda-fs:hover{ text-decoration:underline; }
+#dlgNda .nda-x{ background:none; border:0; width:32px; height:32px; display:flex; align-items:center; justify-content:center; cursor:pointer; color:var(--slate); border-radius:50%; }
+#dlgNda .nda-x:hover{ background:var(--bg-alt); color:var(--ink); }
+#dlgNda .nda-x svg{ width:16px; height:16px; }
+#dlgNda .dlg-h .dlg-x{ display:none; }
+#dlgNda.dock{ position:fixed; inset:auto 24px 24px auto; margin:0; width:min(390px,calc(100vw - 32px)); max-height:calc(100dvh - var(--hdr) - 40px); overflow:auto; border-radius:4px; border:1px solid var(--divider); box-shadow:0 18px 50px rgba(18,35,60,.18); z-index:80; animation:ndaIn .25s ease; }
+@keyframes ndaIn{ from{ opacity:0; transform:translateY(12px); } to{ opacity:1; transform:none; } }
+#dlgNda.dock .dlg-h{ padding:2px 24px 0; }
+#dlgNda.dock .dlg-h h2{ font-size:20px; line-height:1.3; }
+#dlgNda.dock .dlg-h p{ font-size:12.5px; }
+#dlgNda.dock .nda-steps{ padding:12px 24px 0; }
+#dlgNda.dock .dlg-b{ padding:14px 24px 22px; gap:12px; }
+#dlgNda.dock:not(.fs) .fgrid2{ grid-template-columns:1fr; }
+#dlgNda.dock:not(.fs) .nda-why, #dlgNda.dock:not(.fs) .nda-note{ display:none; }
+#dlgNda.dock:not(.fs) .nda-doc{ max-height:170px; }
+#dlgNda.dock .dlg-f{ flex-direction:column-reverse; }
+#dlgNda.dock .dlg-f .btn{ width:100%; justify-content:center; }
+#dlgNda.dock .dlg-f .btn-line[data-close]{ display:none; }
+#dlgNda.dock.fs{ inset:50% auto auto 50%; transform:translate(-50%,-50%); width:min(760px,calc(100vw - 48px)); max-height:calc(100dvh - 48px); border-radius:10px; box-shadow:0 0 0 100vmax rgba(15,28,48,.45),0 30px 80px rgba(0,0,0,.3); animation:none; }
+#dlgNda.dock.fs .dlg-h{ padding:4px 34px 0; } #dlgNda.dock.fs .dlg-b{ padding:18px 34px 28px; } #dlgNda.dock.fs .nda-steps{ padding:14px 34px 0; }
+#dlgNda.dock.fs .nda-doc{ max-height:46vh; }
+#dlgNda.dock.fs .dlg-f{ flex-direction:row; justify-content:flex-end; } #dlgNda.dock.fs .dlg-f .btn{ width:auto; }
+@media (max-width:560px){ #dlgNda.dock:not(.fs){ inset:auto 0 0 0; width:100%; border-radius:14px 14px 0 0; max-height:85dvh; } }
 
 /* preview switcher */
 .pswitch{ position:fixed; left:50%; transform:translateX(-50%); bottom:calc(18px + env(safe-area-inset-bottom,0px)); z-index:70; background:#12233c; color:#fff; border-radius:40px; padding:6px; display:none; align-items:center; gap:4px; box-shadow:0 14px 40px rgba(0,0,0,.3); }
@@ -2707,7 +2733,8 @@ dialog::backdrop{ background:rgba(15,28,48,.55); }
  <button data-level="exclusive" aria-pressed="false">Exclusive</button>
 </div>
 
-<dialog id="dlgNda" aria-labelledby="ndaTitle">
+<dialog id="dlgNda" class="dock" aria-labelledby="ndaTitle">
+ <div class="nda-bar"><button type="button" class="nda-fs" id="ndaFs">Show Full-Screen</button><button type="button" class="nda-x" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button></div>
  <div class="dlg-h"><div><span class="nda-kick" id="ndaKick">Step 1 of 3</span><h2 id="ndaTitle">Set up Acquire, your free buyer dashboard</h2><p id="ndaSub">Takes about a minute. Your details fill in this NDA for you, and every NDA after it.</p></div><button class="dlg-x" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button></div>
  <div class="nda-steps" id="ndaBars" aria-hidden="true"><span></span><span></span><span></span></div>
 
@@ -3621,13 +3648,17 @@ function toNda(p){
  $('#ndaBack').hidden=!!p.returning;
  ndaStep(2);
 }
+/* tx15: the NDA opens as a discreet docked panel; the page stays usable and the buyer can expand it */
+function ndaOpenDock(){ var d=$('#dlgNda'); d.classList.remove('fs'); $('#ndaFs').textContent='Show Full-Screen'; if(!d.open)d.show(); }
+$('#ndaFs').addEventListener('click',function(){ var on=$('#dlgNda').classList.toggle('fs'); this.textContent=on?'Exit Full-Screen':'Show Full-Screen'; });
+document.addEventListener('keydown',function(e){ var d=$('#dlgNda'); if(e.key==='Escape'&&d.open){ if(d.classList.contains('fs')){ d.classList.remove('fs'); $('#ndaFs').textContent='Show Full-Screen'; } else d.close(); } });
 function openNda(){
  ndaEditing=false; draft={};
  $$('#dlgNda .bad').forEach(function(x){ bad(x,false); }); $$('#dlgNda .fmerr').forEach(function(x){ x.textContent=''; });
  var p=buyerProf();
  if(p){ p.returning=true; draft=p; fillForms(p); toNda(p); }
  else { $('#ndaAcct').reset(); $('#ndaFirmF').reset(); ndaStep(0); }
- $('#dlgNda').showModal();
+ ndaOpenDock();
 }
 $('#ndaAcct').addEventListener('submit',function(e){ e.preventDefault();
  var n=$('#nn'), m=$('#ne'), pw=$('#npw'), err=$('#ndaErr1'), msg='';
