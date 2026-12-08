@@ -3362,10 +3362,10 @@ function paintWf(l,first){
 
 function buildListing(l){
  var full=!!l.full, h='', yrs=new Date().getFullYear()-l.founded, bk=brokerOf(l), adv=advOf(l);
- var toc=[['overview','building','Company Overview','public'],['teaser','play','Teaser Video','public'],['facts','doc','Fact Sheet','public'],['video','video','Company Story Video','nda']];
+ var toc=[['overview','building','Company Overview','public'],['teaser','play','Teaser Video','public'],['facts','doc','Fact Sheet','public']];
  if(l.services)toc.push(['services','box','Products and Services','public']);
  if(l.invest)toc.push(['highlights','star','Investment Highlights','public']);
- toc.push(['financials','bars','Financial Snapshot','nda'],['customers','users','Customers and Contracts','nda'],['market','star','Market Position','nda'],['swot','grid4','SWOT Analysis','nda'],['growth','trend','Growth Plan','nda'],['dataroom','sheet','Data Room','exclusive'],['transition','flag','Acquisition and Transition','nda']);
+ toc.push(['video','video','Company Story Video','nda'],['financials','bars','Financial Snapshot','nda'],['customers','users','Customers and Contracts','nda'],['market','star','Market Position','nda'],['swot','grid4','SWOT Analysis','nda'],['growth','trend','Growth Plan','nda'],['qa','users','Q&A With The Owner','nda'],['transition','flag','Acquisition and Transition','nda'],['dataroom','sheet','Data Room','exclusive']);
  // hero
  h+='<div class="l-hero'+(bk?' bkh':'')+'"'+(LIMG[l.slug]?' style="background-image:'+(bk?bk.hero:'linear-gradient(100deg,rgba(15,28,48,.92) 0%,rgba(15,28,48,.72) 45%,rgba(15,28,48,.35) 100%)')+',url('+LIMG[l.slug]+');background-size:cover;background-position:center"':(bk?' style="background:'+bk.hero+',#6E4E0A"':''))+'><div class="gridbg"></div><div class="wrap"><span class="eyebrow">'+esc(l.industry)+' &nbsp;|&nbsp; '+esc(l.region)+'</span><h1>'+esc(l.title)+'</h1><p class="sub">'+esc(l.tagline)+'</p>'+
   '<div class="hactions">'+(gated('nda')?(isPend()?'<button class="btn btn-gold" data-toast="Opens Acquire, your buyer dashboard">Access Pending: Open Acquire</button>':'<button class="btn btn-gold" data-act="nda">Sign NDA To Unlock Details</button>'):(gated('exclusive')?'<button class="btn btn-gold" data-act="exclusive">Request Exclusive Access</button>':'<button class="btn btn-gold" data-act="ioi">Submit An IOI</button><button class="btn btn-ghost" data-act="inquire">Inquire About Purchase</button>'))+'</div></div></div>';
@@ -3391,13 +3391,6 @@ function buildListing(l){
   }).join('')+'</div></div></div>';
  // confidentiality note
  h+='<div class="sec tight2"><div class="wrap"><p class="cnote">Offered on a no-name basis. Please do not contact the company, its owner, employees, customers, or suppliers. Every question goes through Exio.</p></div></div>';
- // company story video (below the fact sheet; locked until the NDA)
- var ch=l.chapters||[[0,'Introduction'],[60,'The business today'],[150,'What makes it work'],[240,'The opportunity ahead']], dur=l.duration||300;
- h+='<div class="sec" id="lst-video" style="padding-top:20px;"><div class="wrap">'+sh('Company story video','Meet The Owner')+(gated('nda')?veil('video','the company story video'):'<div class="player" data-dur="'+dur+'">'+
-   '<div class="pscreen"><div class="gridbg"></div><button class="pplay" aria-label="Play video" data-play>'+ico('play')+'</button><div class="pnow"><div class="vlabel">Now showing</div><div class="vtitle" data-chtitle>'+esc(ch[0][1])+'</div></div></div>'+
-   '<div class="pbar"><div class="ptrack" data-track><div class="pfill" data-fill></div>'+ch.map(function(c,i){return i?'<button class="pmark" style="left:'+(c[0]/dur*100)+'%" data-seek="'+c[0]+'" aria-label="Jump to '+esc(c[1])+'"></button>':'';}).join('')+'</div>'+
-   '<div class="pmeta"><span data-time>0:00</span><span>'+fmtT(dur)+'</span></div>'+
-   '<div class="chapters">'+ch.map(function(c,i){return '<button class="chap'+(i?'':' on')+'" data-seek="'+c[0]+'"><span class="tm">'+fmtT(c[0])+'</span>'+esc(c[1])+'</button>';}).join('')+'</div></div></div>')+'</div></div>';
  // products and services (public)
  if(l.services){
   h+='<div class="sec" id="lst-services"><div class="wrap">'+sh('What the company does','Products and Services')+(l.intro&&l.intro.services?'<div class="wrap narrow"><p class="lead just intro">'+esc(l.intro.services)+'</p></div>':'')+'<div class="svx">'+l.services.map(function(s,i){
@@ -3411,6 +3404,13 @@ function buildListing(l){
     return '<details class="ih"'+(i?'':' open')+'><summary><span class="ihn">'+('0'+(i+1)).slice(-2)+'</span><span class="iht"><b>'+esc(c[0])+'</b><small>'+esc(c[1])+'</small></span><span class="tg" aria-hidden="true"></span></summary><div class="ihb"><div>'+c[2].map(function(p){return '<p class="small">'+esc(p)+'</p>';}).join('')+'</div><div class="mst four">'+c[3].slice(0,2).map(function(s){return '<div><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>';}).join('')+'</div></div></details>';
    }).join('')+'</div></div></div>';
  }
+ // company story video (below the fact sheet; locked until the NDA)
+ var ch=l.chapters||[[0,'Introduction'],[60,'The business today'],[150,'What makes it work'],[240,'The opportunity ahead']], dur=l.duration||300;
+ h+='<div class="sec gray" id="lst-video"><div class="wrap">'+sh('Company story video','Meet The Owner')+(gated('nda')?veil('video','the company story video'):'<div class="player" data-dur="'+dur+'">'+
+   '<div class="pscreen"><div class="gridbg"></div><button class="pplay" aria-label="Play video" data-play>'+ico('play')+'</button><div class="pnow"><div class="vlabel">Now showing</div><div class="vtitle" data-chtitle>'+esc(ch[0][1])+'</div></div></div>'+
+   '<div class="pbar"><div class="ptrack" data-track><div class="pfill" data-fill></div>'+ch.map(function(c,i){return i?'<button class="pmark" style="left:'+(c[0]/dur*100)+'%" data-seek="'+c[0]+'" aria-label="Jump to '+esc(c[1])+'"></button>':'';}).join('')+'</div>'+
+   '<div class="pmeta"><span data-time>0:00</span><span>'+fmtT(dur)+'</span></div>'+
+   '<div class="chapters">'+ch.map(function(c,i){return '<button class="chap'+(i?'':' on')+'" data-seek="'+c[0]+'"><span class="tm">'+fmtT(c[0])+'</span>'+esc(c[1])+'</button>';}).join('')+'</div></div></div>')+'</div></div>';
  // private sections
  if(gated('nda')){
   [['financials','By the numbers','Financial Snapshot','chart',''],['customers','Who they serve','Customers and Contracts','text','gray'],['market','Why it wins','Market Position','text',''],['swot','At a glance','SWOT Analysis','grid','gray'],['growth','Room to run','Growth Plan','grid','']].forEach(function(x){
@@ -3432,6 +3432,19 @@ function buildListing(l){
   h+='<div class="sec gray" id="lst-swot"><div class="wrap">'+shead('At a glance','SWOT Analysis')+'<div class="swot">'+[['s','Strengths'],['w','Weaknesses'],['o','Opportunities'],['t','Threats']].map(function(k){return '<div class="swot-card '+k[0]+'"><h3><span class="dot"></span>'+k[1]+'</h3><ul>'+l.swot[k[0]].map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div>';}).join('')+'</div></div></div>';
   h+='<div class="sec" id="lst-growth"><div class="wrap">'+shead('Room to run','Growth Plan')+'<div class="feat">'+l.growthPlan.map(function(g){return '<div class="fcard"><span class="ic">'+ico('trend')+'</span><h3>'+esc(g[0])+'</h3><p>'+esc(g[1])+'</p></div>';}).join('')+'</div></div></div>';
  }
+ // Q&A with the owner (post-NDA, near the end)
+ var qa=l.qa||[[0,'Why sell now?'],[70,'What makes the business work?'],[150,'Who are the key people?'],[230,'Where is the upside?'],[310,'What should a new owner know?']], qdur=l.qaDur||390;
+ h+='<div class="sec gray" id="lst-qa"><div class="wrap">'+sh('Q&amp;A with the owner','In The Owner\'s Words')+(gated('nda')?veil('video','the Q&A video with the owner'):'<div class="player" data-dur="'+qdur+'">'+
+   '<div class="pscreen"><div class="gridbg"></div><button class="pplay" aria-label="Play video" data-play>'+ico('play')+'</button><div class="pnow"><div class="vlabel">Now answering</div><div class="vtitle" data-chtitle>'+esc(qa[0][1])+'</div></div></div>'+
+   '<div class="pbar"><div class="ptrack" data-track><div class="pfill" data-fill></div>'+qa.map(function(c,i){return i?'<button class="pmark" style="left:'+(c[0]/qdur*100)+'%" data-seek="'+c[0]+'" aria-label="Jump to '+esc(c[1])+'"></button>':'';}).join('')+'</div>'+
+   '<div class="pmeta"><span data-time>0:00</span><span>'+fmtT(qdur)+'</span></div>'+
+   '<div class="chapters">'+qa.map(function(c,i){return '<button class="chap'+(i?'':' on')+'" data-seek="'+c[0]+'"><span class="tm">'+fmtT(c[0])+'</span>'+esc(c[1])+'</button>';}).join('')+'</div></div></div>')+'</div></div>';
+ // acquisition and transition (always the last narrative section)
+ var tr=l.transition||['The owner is open to a transition period that fits the buyer\'s plans.','A new owner will have the opportunity to build on a business with a steady customer base and an experienced team already in place.'];
+ if(gated('nda')){ h+='<div class="sec" id="lst-transition"><div class="wrap">'+sh('Acquisition and transition','What Happens After The Sale')+veil('text','What Happens After The Sale')+'</div></div>'; } else
+ h+='<div class="sec" id="lst-transition"><div class="wrap narrow">'+shead('Acquisition and transition','What happens after the sale')+tr.map(function(p){return '<p class="lead just">'+esc(p)+'</p>';}).join('')+'</div>'+
+  (l.tx?'<div class="wrap"><div class="txg">'+l.tx.map(function(t){return '<div class="txc"><h3 class="h4x">'+esc(t[0])+'</h3><p class="small">'+esc(t[1])+'</p></div>';}).join('')+
+   (l.fit?'<div class="txc"><h3 class="h4x">Who This Business Suits</h3><ul class="fitl">'+l.fit.map(function(f){return '<li>'+esc(f)+'</li>';}).join('')+'</ul></div>':'')+'</div></div>':'')+'</div>';
  // data room: folder preview
  var room=l.room||[['Financial statements',6],['Deal documents',3]], docs=room.reduce(function(s,f){return s+f[1];},0), rlock=gated('exclusive');
  h+='<div class="sec gray" id="lst-dataroom"><div class="wrap">'+shead('For approved buyers','Data Room')+(l.intro&&l.intro.room?'<div class="wrap narrow"><p class="lead just intro">'+esc(l.intro.room)+'</p></div>':'')+
@@ -3440,17 +3453,11 @@ function buildListing(l){
   }).join('')+'</div>'+
   (rlock?'<p class="rcta">'+(gated('nda')?'Folders open after you sign the NDA and the listing advisor approves exclusive access.':'Folders open once the listing advisor approves your exclusive access request.')+'</p>':'')+
   '</div></div>';
- // acquisition and transition (always the last narrative section)
- var tr=l.transition||['The owner is open to a transition period that fits the buyer\'s plans.','A new owner will have the opportunity to build on a business with a steady customer base and an experienced team already in place.'];
- if(gated('nda')){ h+='<div class="sec" id="lst-transition"><div class="wrap">'+sh('Acquisition and transition','What Happens After The Sale')+veil('text','What Happens After The Sale')+'</div></div>'; } else
- h+='<div class="sec" id="lst-transition"><div class="wrap narrow">'+shead('Acquisition and transition','What happens after the sale')+tr.map(function(p){return '<p class="lead just">'+esc(p)+'</p>';}).join('')+'</div>'+
-  (l.tx?'<div class="wrap"><div class="txg">'+l.tx.map(function(t){return '<div class="txc"><h3 class="h4x">'+esc(t[0])+'</h3><p class="small">'+esc(t[1])+'</p></div>';}).join('')+
-   (l.fit?'<div class="txc"><h3 class="h4x">Who This Business Suits</h3><ul class="fitl">'+l.fit.map(function(f){return '<li>'+esc(f)+'</li>';}).join('')+'</ul></div>':'')+'</div></div>':'')+'</div>';
  // next steps: only the actions this buyer's stage allows
  var acts=gated('nda')?[['nda','pen','Sign the NDA','Unlock the private sections of this listing.',1]]
   :gated('exclusive')?[['exclusive','unlock','Request exclusive access','Open the data room once the advisor approves.',1],['call','cal','Schedule a call with the M&amp;A advisor','Book time on the advisor\'s calendar.',0]]
   :[['ioi','send','Submit an IOI','Start from a template or the seller\'s pre-approved IOI.',1],['call','cal','Schedule a call with the M&amp;A advisor','Book time on the advisor\'s calendar.',0],['inquire','mail','Inquire about purchase','Your message goes to the listing advisor through Exio.',0]];
- h+='<div class="sec gray tight" id="lst-contact"><div class="wrap"><div class="shead" style="margin-bottom:28px;"><span class="eyebrow">Next steps</span><h2 class="stitle">Interested in this business?</h2><div class="grule"></div></div><div class="actionbar n'+acts.length+'">'+
+ h+='<div class="sec tight" id="lst-contact"><div class="wrap"><div class="shead" style="margin-bottom:28px;"><span class="eyebrow">Next steps</span><h2 class="stitle">Interested in this business?</h2><div class="grule"></div></div><div class="actionbar n'+acts.length+'">'+
   acts.map(function(a){ return '<button class="abtn'+(a[4]?' hl':'')+'" data-act="'+a[0]+'">'+ico(a[1])+'<span class="at">'+a[2]+'</span><span class="ad">'+a[3]+'</span></button>'; }).join('')+'</div>'+
   '<p class="ldisc">For discussion only. This summary is not an offer to sell or a solicitation of an offer to buy. Amounts are rounded. Financial information is provided by company management, is unaudited, and will be confirmed in due diligence. Please do not contact the company, its owner, employees, customers, or suppliers. All inquiries go through Exio.<br><span>'+esc(l.title)+' &nbsp;·&nbsp; Confidential &nbsp;·&nbsp; '+esc(l.asOf||'December 2026')+'</span></p></div></div>';
  return h;
@@ -3651,8 +3658,8 @@ $('#contactForm').addEventListener('submit',function(e){ e.preventDefault(); if(
 $('#loginForm').addEventListener('submit',function(e){ e.preventDefault(); loginPick($('#le').value.trim()); });
 
 /* video player (simulated) */
-function wirePlayer(){
- var p=$('.player',$('#lstRoot')); if(!p)return;
+function wirePlayer(){ $$('.player',$('#lstRoot')).forEach(wireOnePlayer); }
+function wireOnePlayer(p){
  var dur=+p.getAttribute('data-dur'), t=0, timer=null, chs=$$('.chap',p);
  var pos=function(s){ t=Math.max(0,Math.min(dur,s)); $('[data-fill]',p).style.width=(t/dur*100)+'%'; $('[data-time]',p).textContent=fmtT(t);
   var on=0; chs.forEach(function(c,i){ if(+c.getAttribute('data-seek')<=t)on=i; }); chs.forEach(function(c,i){ c.classList.toggle('on',i===on); }); $('[data-chtitle]',p).textContent=chs[on].textContent.replace(/^\d+:\d+/,''); };
