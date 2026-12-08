@@ -878,6 +878,16 @@ body.authed .hdr .hlogin, body.authed .hdr-bk .bk-cta .o{ display:none; }
 .lst .sec.tight{ padding-top:80px; padding-bottom:88px; }
 @media (max-width:760px){ .lst .sec > .wrap, .lst .toc.wrap{ padding-left:24px; padding-right:24px; } .lst .sec{ padding-top:64px; padding-bottom:64px; } }
 
+/* tx18: the NDA carries the listing's brokerage brand, like the Buyer NDA preview in Deal Architect Branding */
+#dlgNda.dock .nda-doc{ background:#fff; font-family:Georgia,'Times New Roman',serif; color:#22262e; padding-top:0; }
+#dlgNda .nda-doc .ndb{ height:6px; background:var(--bc); margin:0 -18px 14px; }
+#dlgNda .nda-doc .ndh{ display:flex; align-items:center; justify-content:space-between; gap:12px; border-bottom:1px solid var(--divider); padding-bottom:10px; margin-bottom:14px; font-family:'Open Sans',sans-serif; }
+#dlgNda .nda-doc .ndh img{ height:30px; width:auto; max-width:140px; object-fit:contain; }
+#dlgNda .nda-doc .ndh span{ font-size:10.5px; color:var(--slate); text-align:right; line-height:1.45; }
+#dlgNda .nda-doc .ndh b{ color:var(--ink); font-weight:600; }
+#dlgNda .nda-doc h4{ text-align:center; letter-spacing:1.6px; }
+#dlgNda .nda-doc .sigblk{ font-family:'Open Sans',sans-serif; }
+
 /* preview switcher */
 .pswitch{ position:fixed; left:50%; transform:translateX(-50%); bottom:calc(18px + env(safe-area-inset-bottom,0px)); z-index:70; background:#12233c; color:#fff; border-radius:40px; padding:6px; display:none; align-items:center; gap:4px; box-shadow:0 14px 40px rgba(0,0,0,.3); }
 .pswitch.show{ display:flex; }
@@ -3299,7 +3309,7 @@ var SFMA_LOGO='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATYAAABdCAYAAAAv+Eq
    A listing with broker:'<key>' carries that brokerage's brand on its card, hero, charts, and contact block.
    Listings without a broker show Exio's own brand and advisor. */
 var BROKERS={
- ecg:{name:'Exit Consulting Group',city:'San Diego, California',logo:ECG_LOGO,web:'',
+ ecg:{name:'Exit Consulting Group',city:'San Diego, California',law:['California','San Diego'],logo:ECG_LOGO,web:'',
   c:{navy:'#4A4D4F',deep:'#3A3C3E',gold:'#F3B023',goldText:'#A8760C',goldSoft:'#FEF5E1',accent:'#4A4D4F',bk2:'#B1B3B2',c1:'#F3B023',c2:'#B1B3B2',band:'#F3B023',band2:'#F7C863',fband:'#F3B023',bandText:'#2E3032'},
   hero:'linear-gradient(100deg,rgba(170,112,6,.84) 0%,rgba(226,154,22,.6) 45%,rgba(243,176,35,.34) 100%)',
   advisor:{name:'[Listing advisor name]',creds:'[Credentials]',title:'Listing advisor, Exit Consulting Group',email:'',phone:'',cal:''}}
@@ -3308,7 +3318,7 @@ var EXIO_ADV={name:'[Listing advisor name]',creds:'',title:'Listing advisor, Exi
 function brokerOf(l){ return (l&&l.broker&&BROKERS[l.broker])||null; }
 function advOf(l){ var b=brokerOf(l); return b?b.advisor:EXIO_ADV; }
 var ECGL=LISTINGS.filter(function(l){return l.broker==='ecg';}).map(function(l){return l.slug;});
-function ecgBy(l,cls){ var b=brokerOf(l); if(!b)return ''; return '<div class="'+cls+'">'+(b.logo?'<img src="'+b.logo+'" alt="'+esc(b.name)+' logo">':'')+'<span>Listed by <b>'+esc(b.name)+'</b></span></div>'; }BROKERS.sfma={name:'South Florida M&A Advisors',city:'South Florida',logo:SFMA_LOGO,web:'southfloridama.com',
+function ecgBy(l,cls){ var b=brokerOf(l); if(!b)return ''; return '<div class="'+cls+'">'+(b.logo?'<img src="'+b.logo+'" alt="'+esc(b.name)+' logo">':'')+'<span>Listed by <b>'+esc(b.name)+'</b></span></div>'; }BROKERS.sfma={name:'South Florida M&A Advisors',city:'South Florida',law:['Florida','Palm Beach'],logo:SFMA_LOGO,web:'southfloridama.com',
  c:{navy:'#125488',deep:'#0E3F66',hdr:'#125488',gold:'#3D86BC',goldText:'#125488',goldSoft:'#E6ECF2',accent:'#125488',bk2:'#7FA9CF',c1:'#125488',c2:'#7FA9CF',band:'#0B2136',band2:'#125488',fband:'#125488'},
  hero:'linear-gradient(100deg,rgba(11,33,54,.9) 0%,rgba(18,84,136,.72) 50%,rgba(61,134,188,.42) 100%)',
  advisor:{name:'Russell J. Cohen',creds:'M&AMI, CBI, CM&AP, CM&AI',title:'Listing advisor, South Florida M&A Advisors',email:'rcohen@southfloridama.com',phone:'954-646-7651',cal:''}};
@@ -3572,7 +3582,7 @@ function setBrandHeader(b){
 }
 function applyBrand(l){
  var r=$('#lstRoot'), b=brokerOf(l), map={navy:'--navy',deep:'--navy-deep',gold:'--gold',goldText:'--gold-text',goldSoft:'--gold-soft',accent:'--accent',bk2:'--bk2',band:'--navy-band',band2:'--band2',c1:'--c1',c2:'--c2',fband:'--fband'};
- Object.keys(map).forEach(function(k){ r.style.removeProperty(map[k]); if(b&&b.c[k])r.style.setProperty(map[k],b.c[k]); });
+ var nd=$('#dlgNda'); Object.keys(map).forEach(function(k){ r.style.removeProperty(map[k]); if(nd)nd.style.removeProperty(map[k]); if(b&&b.c[k]){ r.style.setProperty(map[k],b.c[k]); if(nd)nd.style.setProperty(map[k],b.c[k]); } });
  r.classList.toggle('branded',!!b); r.classList.toggle('bandlight',!!(b&&b.c.bandText));
  document.body.classList.toggle('authed',level!=='public');
  setBrandHeader(b);
@@ -3652,15 +3662,18 @@ function fillForms(p){
 function ndaDate(){ var d=new Date(); return d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}); }
 function af(t){ return '<span class="af">'+esc(t)+'</span>'; }
 function renderNdaDoc(p){
- var L=current||{title:'the listed business',industry:'',region:''};
- $('#ndaDoc').innerHTML=
+ var L=current||{title:'the listed business',industry:'',region:''}, bk=brokerOf(L), doc=$('#ndaDoc');
+ doc.style.setProperty('--bc', bk?(bk.c.hdr||bk.c.gold):'#335789');
+ doc.innerHTML=
+  '<div class="ndb"></div><div class="ndh"><img src="'+(bk&&bk.logo?bk.logo:EXIO_LOGO)+'" alt="'+esc(bk?bk.name:'Exio')+' logo"><span>'+(bk?'Disclosing broker<br><b>'+esc(bk.name)+'</b>':'Exio Marketplace<br><b>Exit Strategy Ltd.</b>')+'</span></div>'+
   '<h4>Confidentiality Agreement</h4>'+
-  '<p>This agreement is made on '+af(ndaDate())+' between the seller of the business listed on Exio as '+af(L.title)+' (the "Company"), and '+af(p.entity)+', located in '+af(p.city)+' (the "Recipient").</p>'+
+  '<p>This agreement is made on '+af(ndaDate())+' between Exit Strategy Ltd., doing business as Exio ("Exio"), '+(bk?af(bk.name)+', the broker engaged by the seller (the "Broker"), ':'')+'the seller of the business listed on Exio as '+af(L.title)+' (the "Company"), and '+af(p.entity)+', located in '+af(p.city)+' (the "Recipient").</p>'+
   '<p>1. <b>Purpose.</b> The Recipient, a '+af(p.type.toLowerCase())+' buyer, wishes to review private information about the Company only to evaluate a possible acquisition.</p>'+
-  '<p>2. <b>Confidentiality.</b> The Recipient will keep all private information confidential, share it only with advisors and financing sources who need it and are bound by similar terms, and will not contact the Company\'s employees, customers, or suppliers without written approval.</p>'+
+  '<p>2. <b>Confidentiality.</b> The Recipient will keep all private information confidential and share it only with advisors and financing sources who need it and are bound by similar terms. The Recipient will not contact the Company, its owner, employees, customers, or suppliers. All communication goes through Exio'+(bk?' and the Broker':'')+'.</p>'+
   '<p>3. <b>Term.</b> These duties last two years from the date above. On request, the Recipient will return or destroy all private information.</p>'+
   '<p>4. <b>No obligation.</b> Neither party must complete a transaction. Notices go to the Recipient at '+af(p.email)+'.</p>'+
-  '<p class="nda-ph" style="color:var(--slate);font-size:12px;">[Full agreement text from the listing advisor appears here.]</p>'+
+  (bk&&bk.law?'<p>5. <b>Governing law.</b> This agreement is governed by the laws of the State of '+af(bk.law[0])+', with venue in '+af(bk.law[1]+' County')+'.</p>':'')+
+  '<p class="nda-ph" style="color:var(--slate);font-size:12px;">[Full agreement text'+(bk?' from '+esc(bk.name):'')+' appears here.]</p>'+
   '<div class="sigblk"><span>Recipient</span><span>'+af(p.entity)+'</span><span>Signed by</span><span>'+af(p.name)+'</span><span>Email</span><span>'+af(p.email)+'</span><span>Date</span><span>'+af(ndaDate())+'</span></div>';
 }
 function toNda(p){
