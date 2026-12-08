@@ -854,6 +854,13 @@ body.authed .hdr .hlogin, body.authed .hdr-bk .bk-cta .o{ display:none; }
 #dlgNda.dock.fs .dlg-f{ flex-direction:row; justify-content:flex-end; } #dlgNda.dock.fs .dlg-f .btn{ width:auto; }
 @media (max-width:560px){ #dlgNda.dock:not(.fs){ inset:auto 0 0 0; width:100%; border-radius:14px 14px 0 0; max-height:85dvh; } }
 
+/* tx16: no 01/02 numbering; titles stand on their own */
+.lst .ih summary{ grid-template-columns:minmax(0,1fr) 28px; }
+.lst .ihb{ padding-left:4px; }
+.lst .svc3{ border-top:2px solid var(--c1); padding-top:20px; }
+#chapN{ display:none; }
+@media (max-width:600px){ .lst .ih summary{ grid-template-columns:minmax(0,1fr) 24px; } }
+
 /* preview switcher */
 .pswitch{ position:fixed; left:50%; transform:translateX(-50%); bottom:calc(18px + env(safe-area-inset-bottom,0px)); z-index:70; background:#12233c; color:#fff; border-radius:40px; padding:6px; display:none; align-items:center; gap:4px; box-shadow:0 14px 40px rgba(0,0,0,.3); }
 .pswitch.show{ display:flex; }
@@ -3444,14 +3451,14 @@ function buildListing(l){
  // products and services (public)
  if(l.services){
   h+='<div class="sec" id="lst-services"><div class="wrap">'+sh('What the company does','Products and Services')+(l.intro&&l.intro.services?'<div class="wrap narrow"><p class="lead just intro">'+esc(l.intro.services)+'</p></div>':'')+'<div class="svx">'+l.services.map(function(s,i){
-    return '<div class="svc3"><span class="sn">0'+(i+1)+'</span><h3 class="h4x">'+esc(s[0])+'</h3><p class="small">'+esc(s[1])+'</p><details class="rm"><summary>Read More</summary>'+s[2].map(function(p){return '<p class="small">'+esc(p)+'</p>';}).join('')+'<div class="mst">'+s[3].map(function(x){return '<div><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>';}).join('')+'</div></details></div>';
+    return '<div class="svc3"><h3 class="h4x">'+esc(s[0])+'</h3><p class="small">'+esc(s[1])+'</p><details class="rm"><summary>Read More</summary>'+s[2].map(function(p){return '<p class="small">'+esc(p)+'</p>';}).join('')+'<div class="mst">'+s[3].map(function(x){return '<div><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>';}).join('')+'</div></details></div>';
    }).join('')+'</div>'+
    (l.donuts?'<div class="dgrid">'+l.donuts.map(donut).join('')+'</div>':'')+'</div></div>';
  }
  // investment highlights (public)
  if(l.invest){
   h+='<div class="sec gray" id="lst-highlights"><div class="wrap">'+sh('Why it stands out','Investment Highlights')+(l.intro&&l.intro.highlights?'<div class="wrap narrow"><p class="lead just intro">'+esc(l.intro.highlights)+'</p></div>':'')+'<div class="ihl">'+l.invest.map(function(c,i){
-    return '<details class="ih"'+(i?'':' open')+'><summary><span class="ihn">'+('0'+(i+1)).slice(-2)+'</span><span class="iht"><b>'+esc(c[0])+'</b><small>'+esc(c[1])+'</small></span><span class="tg" aria-hidden="true"></span></summary><div class="ihb"><div>'+c[2].map(function(p){return '<p class="small">'+esc(p)+'</p>';}).join('')+'</div><div class="mst four">'+c[3].slice(0,2).map(function(s){return '<div><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>';}).join('')+'</div></div></details>';
+    return '<details class="ih"'+(i?'':' open')+'><summary><span class="iht"><b>'+esc(c[0])+'</b><small>'+esc(c[1])+'</small></span><span class="tg" aria-hidden="true"></span></summary><div class="ihb"><div>'+c[2].map(function(p){return '<p class="small">'+esc(p)+'</p>';}).join('')+'</div><div class="mst four">'+c[3].slice(0,2).map(function(s){return '<div><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>';}).join('')+'</div></div></details>';
    }).join('')+'</div></div></div>';
  }
  // company story video (below the fact sheet; locked until the NDA)
