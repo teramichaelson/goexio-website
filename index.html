@@ -861,6 +861,23 @@ body.authed .hdr .hlogin, body.authed .hdr-bk .bk-cta .o{ display:none; }
 #chapN{ display:none; }
 @media (max-width:600px){ .lst .ih summary{ grid-template-columns:minmax(0,1fr) 24px; } }
 
+/* tx17: lock caption appears on hover; narrative veils read as paragraphs; wider page margins like Exio's listings */
+.lst .vcap{ opacity:0; transform:translateY(-3px); transition:opacity .2s,transform .2s; pointer-events:none; }
+.lst .vlock:hover + .vcap, .lst .vlock:focus-visible + .vcap{ opacity:1; transform:none; }
+.lst .vk-p{ margin-bottom:30px; }
+.lst .vk-p:last-child{ margin-bottom:0; }
+.lst .vk-lines span{ height:10px; margin-bottom:15px; }
+.lst .veil.vtx{ max-width:720px; }
+.lst .sec > .wrap, .lst .toc.wrap{ max-width:1040px; padding-left:48px; padding-right:48px; }
+.lst .sec .wrap.narrow, .lst .wrap.narrow{ max-width:720px; }
+.lst .segs, .lst .txg, .lst .svx, .lst .epanel, .lst .kpis, .lst .kpis.k4, .lst .rgrid, .lst .ihl, .lst .teaser, .lst .veil, .lst .dgrid, .lst .actionbar, .lst .player, .lst .rtrend, .lst .swot, .lst .feat{ max-width:880px; margin-left:auto; margin-right:auto; }
+.lst .veil.vtx{ max-width:720px; }
+.lst .factband .fgrid{ max-width:920px; }
+.lst .sec{ padding-top:96px; padding-bottom:96px; }
+.lst .sec.tight2{ padding:48px 0 16px; }
+.lst .sec.tight{ padding-top:80px; padding-bottom:88px; }
+@media (max-width:760px){ .lst .sec > .wrap, .lst .toc.wrap{ padding-left:24px; padding-right:24px; } .lst .sec{ padding-top:64px; padding-bottom:64px; } }
+
 /* preview switcher */
 .pswitch{ position:fixed; left:50%; transform:translateX(-50%); bottom:calc(18px + env(safe-area-inset-bottom,0px)); z-index:70; background:#12233c; color:#fff; border-radius:40px; padding:6px; display:none; align-items:center; gap:4px; box-shadow:0 14px 40px rgba(0,0,0,.3); }
 .pswitch.show{ display:flex; }
@@ -3364,8 +3381,8 @@ function veil(kind,label){
  var sk=kind==='chart'?'<div class="vk-bars">'+[58,70,64,82,74,92].map(function(x){return '<i style="height:'+x+'%"></i>';}).join('')+'</div>'
   :kind==='grid'?'<div class="vk-grid">'+[0,1,2].map(function(){return '<div><span></span><span></span><span></span></div>';}).join('')+'</div>'
   :kind==='video'?'<div class="vk-video"><span></span></div>'
-  :'<div class="vk-lines">'+[100,97,99,86,100,94,62].map(function(w){return '<span style="width:'+w+'%"></span>';}).join('')+'</div>';
- return '<div class="veil'+(kind==='video'?' vv':'')+'"><div class="vk" aria-hidden="true">'+sk+'</div><div class="vcover"><button class="vlock" data-act="nda" aria-label="Locked. Sign the NDA to view '+esc(label)+'">'+ico('lock')+'</button><span class="vcap">Available after you sign the NDA</span></div></div>';
+  :'<div class="vk-lines">'+[[100,98,99,95,97,58],[100,96,99,97,74],[100,97,94,41]].map(function(p){return '<div class="vk-p">'+p.map(function(w){return '<span style="width:'+w+'%"></span>';}).join('')+'</div>';}).join('')+'</div>';
+ return '<div class="veil'+(kind==='video'?' vv':'')+(kind==='text'?' vtx':'')+'"><div class="vk" aria-hidden="true">'+sk+'</div><div class="vcover"><button class="vlock" data-act="nda" aria-label="Locked. Sign the NDA to view '+esc(label)+'">'+ico('lock')+'</button><span class="vcap">Available after you sign the NDA</span></div></div>';
 }
 function donut(d){
  var C=2*Math.PI*44, off=0;
