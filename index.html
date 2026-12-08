@@ -36,7 +36,7 @@ select::-ms-expand{display:none}
 <link rel="canonical" href="https://goexio.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;300;400;500;600;700&family=Open+Sans:wght@400;500;600;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500&family=Montserrat:wght@400;500&family=Raleway:wght@200;300;400;500;600;700&family=Open+Sans:wght@400;500;600;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"Organization","@id":"https://goexio.com/#org","name":"Exio","legalName":"Exit Strategy Ltd","url":"https://goexio.com/","email":"info@goexio.com","telephone":"+1-303-569-8050","slogan":"The market maker for entrepreneurs","description":"Exit advisory firm and marketplace for lower-middle-market private companies."},
@@ -804,6 +804,17 @@ body.bk-mode .drawer .dbtns{ display:flex; flex-direction:column; gap:10px; marg
 .lst.bandlight .factband .fl{ color:rgba(46,48,50,.68); }
 body.authed .hdr .hlogin, body.authed .hdr-bk .bk-cta .o{ display:none; }
 @media (max-width:760px){ .lst .vk-grid{ grid-template-columns:1fr; } .lst .vk-bars{ gap:12px; } .lst .actionbar.n2{ grid-template-columns:1fr; } .lst .tcap b{ font-size:14px; } }
+
+/* tx12: fact sheet in Exio's original style: condensed caps label over a regular value, all one size */
+.lst{ --fband:#5C95E8; }
+.lst .factband, .lst.branded .factband{ background:var(--fband); color:#fff; }
+.lst .factband .fgrid{ grid-template-columns:repeat(4,minmax(0,1fr)); gap:48px 32px; padding:76px 0; max-width:1060px; margin:0 auto; align-items:start; }
+.lst .factband .fact{ text-align:center; }
+.lst .factband .fl{ font-family:'Oswald','Raleway',sans-serif; font-weight:500; font-size:21px; line-height:1.2; letter-spacing:.2px; text-transform:uppercase; color:inherit; margin:0 0 10px; }
+.lst .factband .fv{ font-family:'Montserrat','Open Sans',sans-serif; font-weight:400; font-size:16px; line-height:1.6; letter-spacing:.3px; color:inherit; text-transform:capitalize; }
+.lst.bandlight .factband{ color:#2E3032; }
+.lst.bandlight .factband .fl{ color:#2E3032; }
+@media (max-width:860px){ .lst .factband .fgrid{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:36px 20px; padding:56px 0; } .lst .factband .fl{ font-size:18px; } .lst .factband .fv{ font-size:15px; } }
 
 /* preview switcher */
 .pswitch{ position:fixed; left:50%; transform:translateX(-50%); bottom:calc(18px + env(safe-area-inset-bottom,0px)); z-index:70; background:#12233c; color:#fff; border-radius:40px; padding:6px; display:none; align-items:center; gap:4px; box-shadow:0 14px 40px rgba(0,0,0,.3); }
@@ -3226,7 +3237,7 @@ var SFMA_LOGO='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATYAAABdCAYAAAAv+Eq
    Listings without a broker show Exio's own brand and advisor. */
 var BROKERS={
  ecg:{name:'Exit Consulting Group',city:'San Diego, California',logo:ECG_LOGO,web:'',
-  c:{navy:'#4A4D4F',deep:'#3A3C3E',gold:'#F3B023',goldText:'#A8760C',goldSoft:'#FEF5E1',accent:'#4A4D4F',bk2:'#B1B3B2',c1:'#F3B023',c2:'#B1B3B2',band:'#F3B023',band2:'#F7C863',bandText:'#2E3032'},
+  c:{navy:'#4A4D4F',deep:'#3A3C3E',gold:'#F3B023',goldText:'#A8760C',goldSoft:'#FEF5E1',accent:'#4A4D4F',bk2:'#B1B3B2',c1:'#F3B023',c2:'#B1B3B2',band:'#F3B023',band2:'#F7C863',fband:'#F3B023',bandText:'#2E3032'},
   hero:'linear-gradient(100deg,rgba(170,112,6,.84) 0%,rgba(226,154,22,.6) 45%,rgba(243,176,35,.34) 100%)',
   advisor:{name:'[Listing advisor name]',creds:'[Credentials]',title:'Listing advisor, Exit Consulting Group',email:'',phone:'',cal:''}}
 };
@@ -3235,7 +3246,7 @@ function brokerOf(l){ return (l&&l.broker&&BROKERS[l.broker])||null; }
 function advOf(l){ var b=brokerOf(l); return b?b.advisor:EXIO_ADV; }
 var ECGL=LISTINGS.filter(function(l){return l.broker==='ecg';}).map(function(l){return l.slug;});
 function ecgBy(l,cls){ var b=brokerOf(l); if(!b)return ''; return '<div class="'+cls+'">'+(b.logo?'<img src="'+b.logo+'" alt="'+esc(b.name)+' logo">':'')+'<span>Listed by <b>'+esc(b.name)+'</b></span></div>'; }BROKERS.sfma={name:'South Florida M&A Advisors',city:'South Florida',logo:SFMA_LOGO,web:'southfloridama.com',
- c:{navy:'#125488',deep:'#0E3F66',hdr:'#125488',gold:'#3D86BC',goldText:'#125488',goldSoft:'#E6ECF2',accent:'#125488',bk2:'#7FA9CF',c1:'#125488',c2:'#7FA9CF',band:'#0B2136',band2:'#125488'},
+ c:{navy:'#125488',deep:'#0E3F66',hdr:'#125488',gold:'#3D86BC',goldText:'#125488',goldSoft:'#E6ECF2',accent:'#125488',bk2:'#7FA9CF',c1:'#125488',c2:'#7FA9CF',band:'#0B2136',band2:'#125488',fband:'#125488'},
  hero:'linear-gradient(100deg,rgba(11,33,54,.9) 0%,rgba(18,84,136,.72) 50%,rgba(61,134,188,.42) 100%)',
  advisor:{name:'Russell J. Cohen',creds:'M&AMI, CBI, CM&AP, CM&AI',title:'Listing advisor, South Florida M&A Advisors',email:'rcohen@southfloridama.com',phone:'954-646-7651',cal:''}};
  function card(l){
@@ -3384,10 +3395,10 @@ function buildListing(l){
    }).join('')+(l.segAlt?'<div class="segc"><div class="segn w">'+esc(l.segAlt[1])+'</div><p class="lbl2">'+esc(l.segAlt[2])+'</p><h4>'+esc(l.segAlt[0])+'</h4><ul>'+l.segAlt[3].map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div>':'')+'</div></div>';
  }
  h+='</div>';
- // fact band
- var facts=[['Industry',esc(l.industry.split(' & ')[0]),1],['Region',esc(l.region),1],['Founded',l.founded,0,'data-count-to="'+l.founded+'" data-count-from="'+(l.founded-15)+'"'],['Years in operation',yrs,0,'data-count-to="'+yrs+'"'],['Employees',l.emp,0,'data-count-to="'+l.emp+'"'],['TTM revenue','$'+l.rev+'M',0,'data-count-to="'+l.rev+'" data-decimals="1" data-prefix="$" data-suffix="M"'],['EBITDA','$'+l.ebitda+'M',0,'data-count-to="'+l.ebitda+'" data-decimals="1" data-prefix="$" data-suffix="M"'],['Asking price','$'+l.price+'M',0,'data-count-to="'+l.price+'" data-decimals="1" data-prefix="$" data-suffix="M"']].concat((l.facts||[]).map(function(f){return [esc(f[0]),esc(f[1]),1];}));
+ // fact band: label over value, one size for every value (matches Exio's original fact sheet)
+ var facts=[['Industry',l.industry],['Region',l.region],['Employees',String(l.emp)],['Established',String(l.founded)],['TTM Revenue',fmM(l.rev)],['TTM Adj. EBITDA',fmM(l.ebitda)+' ('+l.margin+'%)'],['Asking Price',fmM(l.price)],['Years In Business',String(yrs)]].concat(l.facts||[]);
  h+='<div class="factband" id="lst-facts"><div class="wrap"><div class="fgrid">'+facts.map(function(f){
-   return '<div class="fact"><div class="fv"'+(f[2]?' style="font-size:19px;"':'')+(f[3]?' '+f[3]:'')+'>'+f[1]+'</div><div class="fl">'+f[0]+'</div></div>';
+   return '<div class="fact"><div class="fl">'+esc(f[0])+'</div><div class="fv">'+esc(f[1])+'</div></div>';
   }).join('')+'</div></div></div>';
  // confidentiality note
  h+='<div class="sec tight2"><div class="wrap"><p class="cnote">Offered on a no-name basis. Please do not contact the company, its owner, employees, customers, or suppliers. Every question goes through Exio.</p></div></div>';
@@ -3497,7 +3508,7 @@ function setBrandHeader(b){
  if(b){ hb.querySelector('img').src=b.logo||''; hb.querySelector('img').alt=b.name+' logo'; hb.style.setProperty('--bkg',b.c.hdr||b.c.gold); hb.style.setProperty('--bkgt',b.c.goldText); }
 }
 function applyBrand(l){
- var r=$('#lstRoot'), b=brokerOf(l), map={navy:'--navy',deep:'--navy-deep',gold:'--gold',goldText:'--gold-text',goldSoft:'--gold-soft',accent:'--accent',bk2:'--bk2',band:'--navy-band',band2:'--band2',c1:'--c1',c2:'--c2'};
+ var r=$('#lstRoot'), b=brokerOf(l), map={navy:'--navy',deep:'--navy-deep',gold:'--gold',goldText:'--gold-text',goldSoft:'--gold-soft',accent:'--accent',bk2:'--bk2',band:'--navy-band',band2:'--band2',c1:'--c1',c2:'--c2',fband:'--fband'};
  Object.keys(map).forEach(function(k){ r.style.removeProperty(map[k]); if(b&&b.c[k])r.style.setProperty(map[k],b.c[k]); });
  r.classList.toggle('branded',!!b); r.classList.toggle('bandlight',!!(b&&b.c.bandText));
  document.body.classList.toggle('authed',level!=='public');
