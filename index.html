@@ -887,6 +887,19 @@ body.authed .hdr .hlogin, body.authed .hdr-bk .bk-cta .o{ display:none; }
 #dlgNda .nda-doc .ndh b{ color:var(--ink); font-weight:600; }
 #dlgNda .nda-doc h4{ text-align:center; letter-spacing:1.6px; }
 #dlgNda .nda-doc .sigblk{ font-family:'Open Sans',sans-serif; }
+/* tx19: NDA edit requests */
+#dlgNda .nde-intro{ font-size:13px; color:var(--lead); line-height:1.6; margin:0; }
+#dlgNda .nde{ border:1px solid var(--divider); border-radius:10px; padding:12px 14px; margin-bottom:10px; transition:border-color .2s,background .2s; }
+#dlgNda .nde.ed{ border-color:var(--gold); background:var(--gold-soft); }
+#dlgNda .nde-h{ display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+#dlgNda .nde-h b{ font-size:13px; color:var(--ink); }
+#dlgNda .nde-tag{ font-size:10.5px; font-weight:700; letter-spacing:.8px; text-transform:uppercase; color:var(--gold-text); }
+#dlgNda .nde-undo{ margin-left:auto; background:none; border:0; color:var(--accent); font:600 12.5px 'Open Sans',sans-serif; cursor:pointer; padding:2px; }
+#dlgNda .nde-t{ width:100%; border:1px solid var(--divider); border-radius:8px; padding:9px 11px; font:13.5px/1.6 Georgia,'Times New Roman',serif; color:var(--ink); background:var(--surface); resize:vertical; min-height:72px; }
+#dlgNda .nde-t:focus{ outline:2px solid var(--accent); outline-offset:1px; }
+#dlgNda .nde-why{ width:100%; margin-top:8px; border:1px solid var(--divider); border-radius:8px; padding:8px 11px; font-size:13px; background:var(--surface); }
+#dlgNda .btn[disabled]{ opacity:.45; cursor:not-allowed; }
+#dlgNda.dock:not(.fs) #ndeList{ max-height:46vh; overflow:auto; }
 
 /* preview switcher */
 .pswitch{ position:fixed; left:50%; transform:translateX(-50%); bottom:calc(18px + env(safe-area-inset-bottom,0px)); z-index:70; background:#12233c; color:#fff; border-radius:40px; padding:6px; display:none; align-items:center; gap:4px; box-shadow:0 14px 40px rgba(0,0,0,.3); }
@@ -2807,8 +2820,24 @@ dialog::backdrop{ background:rgba(15,28,48,.55); }
   <p class="fmerr" id="ndaErr3" role="alert"></p>
   <p class="nda-note">The listing advisor reviews every NDA before private details open, usually within 24 hours. Verified buyers skip the wait.</p>
   <p class="nda-notyou" id="ndaNotYou" hidden>Not <span id="ndaNY"></span>? <a href="#" id="ndaReset">Use a different profile</a></p>
-  <div class="dlg-f"><button class="btn btn-line" type="button" id="ndaBack">Back</button><button class="btn btn-navy" type="submit">Sign NDA</button></div>
+  <div class="dlg-f"><button class="btn btn-line" type="button" id="ndaBack">Back</button><button class="btn btn-line" type="button" id="ndaReq">Request Edits</button><button class="btn btn-navy" type="submit">Sign NDA</button></div>
  </form>
+
+ <form class="dlg-b" id="ndaEditF" hidden novalidate>
+  <p class="nde-intro" id="ndeIntro"></p>
+  <div id="ndeList"></div>
+  <div class="fld"><label for="ndeNote">Note for the reviewer <small>(optional)</small></label><textarea id="ndeNote" rows="2" placeholder="Anything that helps explain your changes."></textarea></div>
+  <p class="fmerr" id="ndaErr4" role="alert"></p>
+  <div class="dlg-f"><button class="btn btn-line" type="button" id="ndeBack">Back To NDA</button><button class="btn btn-navy" type="submit" id="ndeSend" disabled>Send To Broker For Approval</button></div>
+ </form>
+
+ <div class="dlg-b nda-done" id="ndaSent" hidden>
+  <div class="ok"><svg><use href="#i-send"/></svg></div>
+  <h2>Edits Sent For Approval</h2>
+  <p id="ndaSentTxt"></p>
+  <ul class="nda-next" id="ndaSentNext"></ul>
+  <div class="dlg-f"><button class="btn btn-navy" type="button" data-close>Back To Listing</button></div>
+ </div>
 
  <div class="dlg-b nda-done" id="ndaDone" hidden>
   <div class="ok"><svg><use href="#i-check"/></svg></div>
@@ -3640,6 +3669,7 @@ function buyerProf(){ try{ var p=JSON.parse(localStorage.getItem(BKEY)||'null');
 function saveProf(p){ try{ localStorage.setItem(BKEY,JSON.stringify(p)); }catch(e){} }
 var draft={}, ndaEditing=false;
 function ndaStep(n){
+ $('#ndaEditF').hidden=true; $('#ndaSent').hidden=true;
  var ids=['ndaAcct','ndaFirmF','ndaForm','ndaDone'];
  ids.forEach(function(id,ix){ $('#'+id).hidden=(ix!==n); });
  var bars=$$('#ndaBars span'), prof=draft;
@@ -3689,6 +3719,55 @@ function toNda(p){
 function ndaOpenDock(){ var d=$('#dlgNda'); d.classList.remove('fs'); $('#ndaFs').textContent='Show Full-Screen'; if(!d.open)d.show(); }
 $('#ndaFs').addEventListener('click',function(){ var on=$('#dlgNda').classList.toggle('fs'); this.textContent=on?'Exit Full-Screen':'Show Full-Screen'; });
 document.addEventListener('keydown',function(e){ var d=$('#dlgNda'); if(e.key==='Escape'&&d.open){ if(d.classList.contains('fs')){ d.classList.remove('fs'); $('#ndaFs').textContent='Show Full-Screen'; } else d.close(); } });
+/* tx19: buyers can request NDA edits clause by clause; edits go to the listing's broker (Deal Architect) and to Exio (Admin Console) */
+var NDE_KEY='exio.ndaEditRequests';
+function ndaClauses(p){
+ var L=current||{}, bk=brokerOf(L), out=[
+  ['purpose','1. Purpose','The Recipient, a '+(p.type||'').toLowerCase()+' buyer, wishes to review private information about the Company only to evaluate a possible acquisition.'],
+  ['conf','2. Confidentiality','The Recipient will keep all private information confidential and share it only with advisors and financing sources who need it and are bound by similar terms. The Recipient will not contact the Company, its owner, employees, customers, or suppliers. All communication goes through Exio'+(bk?' and the Broker':'')+'.'],
+  ['term','3. Term','These duties last two years from the date above. On request, the Recipient will return or destroy all private information.'],
+  ['noob','4. No obligation','Neither party must complete a transaction. Notices go to the Recipient at '+(p.email||'')+'.']];
+ if(bk&&bk.law)out.push(['law','5. Governing law','This agreement is governed by the laws of the State of '+bk.law[0]+', with venue in '+bk.law[1]+' County.']);
+ return out;
+}
+function ndeReviewer(){ var bk=brokerOf(current); return bk?bk.name:'Exio'; }
+function openNdaEdits(){
+ var p=buyerProf()||draft, bk=brokerOf(current);
+ ['ndaAcct','ndaFirmF','ndaForm','ndaDone','ndaSent'].forEach(function(id){ $('#'+id).hidden=true; }); $('#ndaEditF').hidden=false; $('#ndaBars').hidden=true;
+ $('#ndaKick').textContent='Request Edits'; $('#ndaTitle').textContent='Suggest Changes To The NDA'; $('#ndaSub').textContent='For '+(current?current.title:'this listing')+'.';
+ $('#ndeIntro').textContent='Change the wording of any clause and add a reason if it helps. '+(bk?bk.name+' reviews your edits in Deal Architect, and Exio reviews them too.':'Exio reviews your edits.')+' You get one response once the review is done.';
+ $('#ndeList').innerHTML=ndaClauses(p).map(function(c){
+  return '<div class="nde" data-id="'+c[0]+'"><div class="nde-h"><b>'+esc(c[1])+'</b><span class="nde-tag" hidden>Edited</span><button type="button" class="nde-undo" hidden>Undo</button></div><textarea class="nde-t" rows="3" aria-label="'+esc(c[1])+'">'+esc(c[2])+'</textarea><input class="nde-why" type="text" placeholder="Why this change? (optional)" aria-label="Reason for changing '+esc(c[1])+'" hidden></div>';
+ }).join('');
+ $('#ndeNote').value=''; $('#ndaErr4').textContent='';
+ $('#ndeSend').textContent=bk?'Send To Broker For Approval':'Send To Exio For Approval';
+ ndeCount();
+ var t=$('#ndeList textarea'); if(t)setTimeout(function(){ try{ t.focus(); }catch(e){} },30);
+}
+function ndeCount(){
+ var p=buyerProf()||draft, orig={}; ndaClauses(p).forEach(function(c){ orig[c[0]]=c[2]; });
+ var n=0; $$('#ndeList .nde').forEach(function(el){ var id=el.getAttribute('data-id'), ch=el.querySelector('.nde-t').value.trim()!==orig[id];
+  el.classList.toggle('ed',ch); el.querySelector('.nde-tag').hidden=!ch; el.querySelector('.nde-undo').hidden=!ch; el.querySelector('.nde-why').hidden=!ch; if(ch)n++; });
+ $('#ndeSend').disabled=!n; return n;
+}
+$('#ndeList').addEventListener('input',function(e){ if(e.target.classList.contains('nde-t'))ndeCount(); });
+$('#ndeList').addEventListener('click',function(e){ var u=e.target.closest('.nde-undo'); if(!u)return; var el=u.closest('.nde'), id=el.getAttribute('data-id'), p=buyerProf()||draft;
+ ndaClauses(p).forEach(function(c){ if(c[0]===id)el.querySelector('.nde-t').value=c[2]; }); el.querySelector('.nde-why').value=''; ndeCount(); });
+$('#ndeBack').addEventListener('click',function(){ toNda(buyerProf()||draft); });
+$('#ndaReq').addEventListener('click',openNdaEdits);
+$('#ndaEditF').addEventListener('submit',function(e){ e.preventDefault();
+ var n=ndeCount(); if(!n){ $('#ndaErr4').textContent='Change at least one clause before sending.'; return; }
+ var p=buyerProf()||draft, bk=brokerOf(current), orig={}, title={}; ndaClauses(p).forEach(function(c){ orig[c[0]]=c[2]; title[c[0]]=c[1]; });
+ var edits=$$('#ndeList .nde.ed').map(function(el){ var id=el.getAttribute('data-id'); return {clause:title[id],from:orig[id],to:el.querySelector('.nde-t').value.trim(),why:el.querySelector('.nde-why').value.trim(),broker:'Pending',exio:'Pending'}; });
+ var req={id:'nde'+Date.now(),listing:current?current.slug:'',title:current?current.title:'',broker:bk?bk.name:'',buyer:p.name,entity:p.entity,email:p.email,at:new Date().toISOString(),note:$('#ndeNote').value.trim(),edits:edits,status:bk?'With broker':'With Exio'};
+ try{ var all=JSON.parse(localStorage.getItem(NDE_KEY)||'[]'); all.push(req); localStorage.setItem(NDE_KEY,JSON.stringify(all)); }catch(x){}
+ var slug=current?current.slug:''; p.ndas=(p.ndas||[]).filter(function(x){ return x.slug!==slug; }).concat([{slug:slug,title:current?current.title:'',at:req.at,status:'NDA edits under review'}]); delete p.returning; saveProf(p);
+ $('#ndaEditF').hidden=true; $('#ndaSent').hidden=false; $('#ndaKick').textContent=''; $('#ndaTitle').textContent=''; $('#ndaSub').textContent='';
+ $('#ndaSentTxt').textContent='Your edits to '+n+' clause'+(n===1?'':'s')+' went to '+(bk?bk.name:'Exio')+'. A copy is on its way to '+p.email+'.';
+ $('#ndaSentNext').innerHTML=(bk?'<li><b>'+esc(bk.name)+' reviews in Deal Architect.</b> They can accept, decline, or suggest new wording for each clause.</li><li><b>Exio reviews in the Admin Console.</b> Both reviews happen at the same time.</li>':'<li><b>Exio reviews in the Admin Console.</b> Each clause can be accepted, declined, or reworded.</li>')+
+  '<li><b>One response for you.</b> Once the review is done, you see each decision in Acquire and can sign the revised NDA here.</li>';
+ toast('Edits sent for approval.');
+});
 function openNda(){
  ndaEditing=false; draft={};
  $$('#dlgNda .bad').forEach(function(x){ bad(x,false); }); $$('#dlgNda .fmerr').forEach(function(x){ x.textContent=''; });
